@@ -137,13 +137,10 @@ embodied-daily-agent/
 ## 日报示例
 
 完整示例见：
-
-- [具身智能日报｜2026-12-18](examples/daily-report-2026-12-18.md)
 - [审核页渲染预览](artifacts/live/review-preview.png)
-- [示例 Markdown 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.md)
-- [示例 HTML 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.html)
+- [示例日报 Markdown 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.md)
+- [示例日报 HTML 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.html)
 
-示例包含若干真实 arXiv 论文和一个 GitHub 开源项目，用于展示研究报告、技术分析和来源说明的组织方式。示例中的实验数字均按各论文自身实验设置表述，不能跨基准直接比较。
 
 ## 快速开始
 
