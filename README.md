@@ -147,12 +147,10 @@ embodied-daily-agent/
 
 ## 日报示例
 
-
-- [日报审核页预览](examples/daily-report-2026-12-18.md)
 - [日报 Markdown 导出](artifacts/live/exports/2026-12-18/run-61e6d1803089f85d-v4.md)
 - [日报 HTML 导出](artifacts/live/exports/2026-12-18/run-61e6d1803089f85d-v4.html)
 
-![具身智能日报审核页 V4 预览](artifacts/live/review-preview.png)
+![具身智能日报审核页预览](artifacts/live/review-preview.png)
 
 ## 快速开始
 
