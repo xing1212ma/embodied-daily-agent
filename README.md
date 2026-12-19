@@ -147,11 +147,13 @@ embodied-daily-agent/
 
 ## 日报示例
 
-完整示例见：
-- [审核页渲染预览](artifacts/live/review-preview.png)
-- [示例日报 Markdown 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.md)
-- [示例日报 HTML 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.html)
+当前展示版本为 V4：
 
+- [日报示例内容](examples/daily-report-2026-12-18.md)
+- [V4 Markdown 导出](artifacts/live/exports/2026-12-18/run-61e6d1803089f85d-v4.md)
+- [V4 HTML 导出](artifacts/live/exports/2026-12-18/run-61e6d1803089f85d-v4.html)
+
+![具身智能日报审核页 V4 预览](artifacts/live/review-preview.png)
 
 ## 快速开始
 
@@ -466,4 +468,3 @@ python -m unittest discover -s tests -v
 
 - [架构说明](docs/architecture.md)
 - [运行与故障排查](docs/operations.md)
-- [日报示例](examples/daily-report-2026-12-18.md)
