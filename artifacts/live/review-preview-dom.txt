@@ -1,0 +1,1243 @@
+- banner:
+  - link "具身智能日报 · 审核台":
+    - /url: /
+  - navigation:
+    - link "返回任务":
+      - /url: /
+    - link "质量门禁":
+      - /url: "#gate"
+    - link "来源证据":
+      - /url: "#sources"
+- main:
+  - generic: 实时来源 · 2026-12-18
+  - heading "审核草稿 V2" [level=1]
+  - paragraph:
+    - text: run-84db24dd3020bd07 ｜ 任务 CONTENT_READY ｜ 当前
+    - generic: APPROVED
+  - button "导出已批准版"
+  - heading "编辑稿件" [level=2]
+  - paragraph: 保存会创建新版本并重新执行自动门禁，不会覆盖旧稿。批准只针对当前最新版本。
+  - generic: 标题
+  - textbox "标题": 具身智能日报｜2026年12月18日
+  - generic: Markdown 正文
+  - textbox "Markdown 正文": "# 具身智能日报｜2026年12月18日 **关注方向：** 视觉—语言—动作模型、世界模型与仿真、机器人基础模型、人形机器人、灵巧手与触觉、机器人操作与系统、评测基准与数据集、开源生态、产业动态 **数据范围：** 最近 72 小时 **信息来源：** arXiv、GitHub VLA、GitHub Robotics、NVIDIA Robotics 官方博客 **本期内容：** 8篇前沿论文 **运行模式：** 实时来源 ｜ **内容生成：** 中文规则导读（未调用模型） > 来源状态：本期启用来源均已完成采集。 --- ## 一、今日重点速览 今日内容主要围绕以下问题： - **跨本体与灵巧操作：** 如何让操作代理适应不同机械臂与灵巧手，并复用可迁移的技能？ 相关材料：[新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务](http://arxiv.org/abs/2612.29351v1) [S:item-5f295b32b2ff7a]。 - **世界模型与复杂操作：** 如何把物体动力学和可微分世界模型用于复杂物体的操作学习？ 相关材料：[新研究：机器人操作、世界模型](http://arxiv.org/abs/2612.29441v1) [S:item-d95d32d4e1abb4]；[新研究：可微分世界模型、世界模型、人形机器人](http://arxiv.org/abs/2612.29267v1) [S:item-e935fcb703b4e2]；[新研究：世界模型、机器人策略](http://arxiv.org/abs/2612.29261v1) [S:item-9c32375d68e39e]。 - **机器人策略与可靠执行：** 如何提升 VLA 策略在异常输入、三维空间和长时程任务中的可靠性？ 相关材料：[新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务](http://arxiv.org/abs/2612.29351v1) [S:item-5f295b32b2ff7a]；[SwiftWAM：面向视觉语言操作的结构化记忆方法](http://arxiv.org/abs/2612.29342v1) [S:item-3353336e9e01f2]。 ## 二、论文前沿 ### [新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务](http://arxiv.org/abs/2612.29351v1) **优先级：** S 级（本期重点） **主分类：** 灵巧手 / VLA / 机器人操作 **论文来源：** [EgoCraft: A Recipe for Turning Human Experience into Robot Skills, arXiv:2612.29351v1](http://arxiv.org/abs/2612.29351v1) *原文发布时间：2026-12-18 02:38（北京时间）* **一、研究背景与研究现状** 这篇论文围绕视觉—语言—动作模型（VLA）、少样本学习、长时程任务展开。 [S:item-5f295b32b2ff7a] 研究背景章节指出现有工作在通用机器人策略、机器人操作、机器人策略相关方面仍存在不足或挑战。 [S:item-5f295b32b2ff7a] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节主要覆盖数据与表示流程、模型架构、训练目标等部分；具体实现细节绑定至原文证据。 [S:item-5f295b32b2ff7a] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 论文全文在“5.2 Zero-Shot Manipulation Performance”相关结果中，报告了数值：35.4%、41.0%。对应 Baselines 与设置需结合证据段落核对。 [S:item-5f295b32b2ff7a] 论文全文报告：在使用 30K 小时数据 的设置下取得 62.83% 的任务成功率。 [S:item-5f295b32b2ff7a] 局限性/讨论章节重点涉及视觉—语言—动作模型（VLA）、长时程任务、机器人操作等边界，具体限制以该段原文为准。 [S:item-5f295b32b2ff7a] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 ### [SwiftWAM：面向视觉语言操作的结构化记忆方法](http://arxiv.org/abs/2612.29342v1) **优先级：** S 级（本期重点） **主分类：** VLA / 机器人操作 / 长时程规划 **论文来源：** [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation, arXiv:2612.29342v1](http://arxiv.org/abs/2612.29342v1) *原文发布时间：2026-12-18 02:34（北京时间）* **一、研究背景与研究现状** 这篇论文围绕视觉—语言—动作模型（VLA）、世界动作模型、长时程任务展开。 [S:item-3353336e9e01f2] 研究背景章节指出现有工作在世界动作模型、机器人操作、结构化记忆、机器人操作代理相关方面仍存在不足或挑战。 [S:item-3353336e9e01f2] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节主要覆盖生成式动作建模、多时间跨度与滚动执行、模型架构、训练目标、实时推理与部署、条件信息与记忆等部分；具体实现细节绑定至原文证据。 [S:item-3353336e9e01f2] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 **三、实验结论** 论文全文在“4.2 Main Results on RoboTwin 2.0”相关结果中，报告了数值：47.94%、48.52%、37.50%、39.11%、34.4%、39.84%。对应 Baselines 与设置需结合证据段落核对。 [S:item-3353336e9e01f2] 论文全文报告：在官方 LIBERO-Para上取得 80.7% 的成绩。 [S:item-3353336e9e01f2] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 ### [新研究：机器人操作、世界模型](http://arxiv.org/abs/2612.29441v1) **优先级：** A 级（值得关注） **主分类：** 世界模型 / 机器人操作 **论文来源：** [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning, arXiv:2612.29441v1](http://arxiv.org/abs/2612.29441v1) *原文发布时间：2026-12-18 02:59（北京时间）* **一、研究背景与研究现状** 这篇论文围绕机器人操作、世界模型展开。 [S:item-d95d32d4e1abb4] 研究背景章节指出现有工作在机器人操作、未见环境、世界模型相关方面仍存在不足或挑战。 [S:item-d95d32d4e1abb4] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节明确讨论了世界模型；具体机制以该段原文证据为准。 [S:item-d95d32d4e1abb4] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 论文全文在“4.3 Simulated Experiments”相关结果中，报告了数值：70%、100%。对应 Baselines 与设置需结合证据段落核对。 [S:item-d95d32d4e1abb4] 论文全文报告：在makes the pineapple appear aligned with the gripper despite上取得 100% 的任务成功率。 [S:item-d95d32d4e1abb4] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 ### [新研究：可微分世界模型、世界模型、人形机器人](http://arxiv.org/abs/2612.29267v1) **优先级：** A 级（值得关注） **主分类：** 人形机器人 / 世界模型 / 仿真 **论文来源：** [MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models, arXiv:2612.29267v1](http://arxiv.org/abs/2612.29267v1) *原文发布时间：2026-12-18 01:57（北京时间）* **一、研究背景与研究现状** 这篇论文围绕可微分世界模型、世界模型、人形机器人展开。 [S:item-e935fcb703b4e2] 研究背景章节指出现有工作在评测基准、人形机器人、机器人策略相关方面仍存在不足或挑战。 [S:item-e935fcb703b4e2] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节明确讨论了世界模型、机器人策略；具体机制以该段原文证据为准。 [S:item-e935fcb703b4e2] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 论文全文报告：在Sec. III-D上取得 14% 的成绩。 [S:item-e935fcb703b4e2] 论文全文在“IV-B 3 Results”相关结果中，报告了数值：93%、73%、84%。对应 Baselines 与设置需结合证据段落核对。 [S:item-e935fcb703b4e2] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 ### [新研究：世界模型、机器人策略](http://arxiv.org/abs/2612.29261v1) **优先级：** A 级（值得关注） **主分类：** 世界模型 **论文来源：** [Imitative Autonomous Play for Robotic World Model Data Collection, arXiv:2612.29261v1](http://arxiv.org/abs/2612.29261v1) *原文发布时间：2026-12-18 01:55（北京时间）* **一、研究背景与研究现状** 这篇论文围绕世界模型、机器人策略展开。 [S:item-9c32375d68e39e] 研究背景章节指出现有工作在富接触操作、机器人操作、世界模型相关方面仍存在不足或挑战。 [S:item-9c32375d68e39e] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节明确讨论了世界模型、机器人策略；具体机制以该段原文证据为准。 [S:item-9c32375d68e39e] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 局限性/讨论章节重点涉及世界模型等边界，具体限制以该段原文为准。 [S:item-9c32375d68e39e] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 ### [新研究：机器人操作、机器人策略](http://arxiv.org/abs/2612.29330v1) **优先级：** A 级（值得关注） **主分类：** 机器人操作 **论文来源：** [Flow Policy Optimization with Steerable Editing, arXiv:2612.29330v1](http://arxiv.org/abs/2612.29330v1) *原文发布时间：2026-12-18 02:29（北京时间）* **一、研究背景与研究现状** 这篇论文围绕机器人操作、机器人策略展开。 [S:item-93fbf28ff9d7f9] 研究背景章节指出现有工作在机器人策略相关方面仍存在不足或挑战。 [S:item-93fbf28ff9d7f9] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节主要覆盖数据与表示流程等部分；具体实现细节绑定至原文证据。 [S:item-93fbf28ff9d7f9] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 论文全文在“5.1 Experimental setup”相关结果中，报告了数值：10%。对应 Baselines 与设置需结合证据段落核对。 [S:item-93fbf28ff9d7f9] 论文全文在“D.2 Tasks and evaluation”相关结果中，报告了数值：10%。对应 Baselines 与设置需结合证据段落核对。 [S:item-93fbf28ff9d7f9] 局限性/讨论章节重点涉及机器人操作、机器人策略等边界，具体限制以该段原文为准。 [S:item-93fbf28ff9d7f9] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 ### [新研究：机器人操作、机器人策略](http://arxiv.org/abs/2612.29411v1) **优先级：** A 级（值得关注） **主分类：** 机器人操作 **论文来源：** [What Your Policy Cannot See: Robot Data Curation via Observability Estimation, arXiv:2612.29411v1](http://arxiv.org/abs/2612.29411v1) *原文发布时间：2026-12-18 02:56（北京时间）* **一、研究背景与研究现状** 这篇论文围绕机器人操作、机器人策略展开。 [S:item-501dda588c14fc] 研究背景章节指出现有工作在机器人策略相关方面仍存在不足或挑战。 [S:item-501dda588c14fc] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 [S:item-501dda588c14fc] 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 [S:item-501dda588c14fc] 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 ### [新研究：测试阶段方法、机器人策略](http://arxiv.org/abs/2612.29285v1) **优先级：** A 级（值得关注） **主分类：** 机器人基础模型 / 仿真 **论文来源：** [PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos, arXiv:2612.29285v1](http://arxiv.org/abs/2612.29285v1) *原文发布时间：2026-12-18 02:05（北京时间）* **一、研究背景与研究现状** 这篇论文围绕测试阶段方法、机器人策略展开。 [S:item-002c3145ba929d] 论文设置了研究背景/引言章节，用来说明研究动机和现有工作的不足。 [S:item-002c3145ba929d] 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。 **二、方法思路** 方法章节明确讨论了测试阶段方法、机器人策略；具体机制以该段原文证据为准。 [S:item-002c3145ba929d] 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。 **三、实验结论** 论文全文在“Quantitative Results on In-the-Wild Data.”相关结果中，报告了数值：43%。对应 Baselines 与设置需结合证据段落核对。 [S:item-002c3145ba929d] 论文设置了局限性或讨论章节，说明适用范围与尚未解决的问题。 [S:item-002c3145ba929d] 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。 ## 三、今日技术观察 本期样本中，VLA 与预测性表示、动力学或世界动作模型同时出现；相关论文关注的重点从“直接生成动作”延伸到几何约束、记忆、动作抽象和部署后的适配。 灵巧操作方向覆盖跨本体执行、乐器操作和第一人称示范数据等线索，但要判断泛化性和样本效率，仍需补充原文中的数据集、基线和数值结果。 长时程任务相关材料强调短动作片段如何衔接成完整过程，以及基础规划模型与低频、高频控制器如何分工。 以上是基于本期已核验来源的线索归纳，不代表行业整体趋势，也不替代原文实验和工程复现。 ## 四、来源与说明 - [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](http://arxiv.org/abs/2612.29351v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](http://arxiv.org/abs/2612.29342v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](http://arxiv.org/abs/2612.29441v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models](http://arxiv.org/abs/2612.29267v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [Imitative Autonomous Play for Robotic World Model Data Collection](http://arxiv.org/abs/2612.29261v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [Flow Policy Optimization with Steerable Editing](http://arxiv.org/abs/2612.29330v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](http://arxiv.org/abs/2612.29411v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - [PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos](http://arxiv.org/abs/2612.29285v1) ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。 - 本稿只使用本期成功采集并通过逐字证据、URL 与标题核验的来源；未取得的实验结果、依赖或第三方验证会明确标为“当前材料未提供”。 - 规则导读不会补写来源中不存在的指标；正式发布前必须由审核人核对原文并明确批准。 - 模板版本：v1。"
+  - generic: 审核人
+  - textbox "审核人": 主审核人
+  - generic: 修改 / 审核备注
+  - textbox "修改 / 审核备注":
+    - /placeholder: 说明修改或审核依据
+  - checkbox "我已阅读并确认所有自动审核警告"
+  - text: 我已阅读并确认所有自动审核警告
+  - button "保存为新版本并检查"
+  - button "批准当前版本"
+  - button "驳回"
+  - heading "渲染预览" [level=2]
+  - paragraph: 这里显示审核人最终看到的真实排版；修改左侧 Markdown 后自动更新。
+  - generic: 实时渲染
+  - article:
+    - heading "具身智能日报｜2026年12月18日" [level=1]
+    - paragraph:
+      - strong: 关注方向：
+      - text: 视觉—语言—动作模型、世界模型与仿真、机器人基础模型、人形机器人、灵巧手与触觉、机器人操作与系统、评测基准与数据集、开源生态、产业动态
+    - paragraph:
+      - strong: 数据范围：
+      - text: 最近 72 小时
+      - strong: 信息来源：
+      - text: arXiv、GitHub VLA、GitHub Robotics、NVIDIA Robotics 官方博客
+      - strong: 本期内容：
+      - text: 8篇前沿论文
+    - paragraph:
+      - strong: 运行模式：
+      - text: 实时来源 ｜
+      - strong: 内容生成：
+      - text: 中文规则导读（未调用模型）
+    - blockquote: 来源状态：本期启用来源均已完成采集。
+    - separator
+    - heading "一、今日重点速览" [level=2]
+    - paragraph: 今日内容主要围绕以下问题：
+    - list:
+      - strong: 跨本体与灵巧操作：
+      - text: 如何让操作代理适应不同机械臂与灵巧手，并复用可迁移的技能？ 相关材料：
+      - link "新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务":
+        - /url: http://arxiv.org/abs/2612.29351v1
+      - text: 。
+      - strong: 世界模型与复杂操作：
+      - text: 如何把物体动力学和可微分世界模型用于复杂物体的操作学习？ 相关材料：
+      - link "新研究：机器人操作、世界模型":
+        - /url: http://arxiv.org/abs/2612.29441v1
+      - text: ；
+      - link "新研究：可微分世界模型、世界模型、人形机器人":
+        - /url: http://arxiv.org/abs/2612.29267v1
+      - text: ；
+      - link "新研究：世界模型、机器人策略":
+        - /url: http://arxiv.org/abs/2612.29261v1
+      - text: 。
+      - strong: 机器人策略与可靠执行：
+      - text: 如何提升 VLA 策略在异常输入、三维空间和长时程任务中的可靠性？ 相关材料：
+      - link "新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务":
+        - /url: http://arxiv.org/abs/2612.29351v1
+      - text: ；
+      - link "SwiftWAM：面向视觉语言操作的结构化记忆方法":
+        - /url: http://arxiv.org/abs/2612.29342v1
+      - text: 。
+    - heading "二、论文前沿" [level=2]
+    - heading "新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务" [level=3]:
+      - link "新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务":
+        - /url: http://arxiv.org/abs/2612.29351v1
+    - paragraph:
+      - strong: 优先级：
+      - text: S 级（本期重点）
+    - paragraph:
+      - strong: 主分类：
+      - text: 灵巧手 / VLA / 机器人操作
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "EgoCraft: A Recipe for Turning Human Experience into Robot Skills, arXiv:2612.29351v1"':
+        - /url: http://arxiv.org/abs/2612.29351v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:38（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕视觉—语言—动作模型（VLA）、少样本学习、长时程任务展开。
+    - paragraph: 研究背景章节指出现有工作在通用机器人策略、机器人操作、机器人策略相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节主要覆盖数据与表示流程、模型架构、训练目标等部分；具体实现细节绑定至原文证据。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文在“5.2 Zero-Shot Manipulation Performance”相关结果中，报告了数值：35.4%、41.0%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 论文全文报告：在使用 30K 小时数据 的设置下取得 62.83% 的任务成功率。
+    - paragraph: 局限性/讨论章节重点涉及视觉—语言—动作模型（VLA）、长时程任务、机器人操作等边界，具体限制以该段原文为准。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - heading "SwiftWAM：面向视觉语言操作的结构化记忆方法" [level=3]:
+      - link "SwiftWAM：面向视觉语言操作的结构化记忆方法":
+        - /url: http://arxiv.org/abs/2612.29342v1
+    - paragraph:
+      - strong: 优先级：
+      - text: S 级（本期重点）
+    - paragraph:
+      - strong: 主分类：
+      - text: VLA / 机器人操作 / 长时程规划
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation, arXiv:2612.29342v1"':
+        - /url: http://arxiv.org/abs/2612.29342v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:34（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕视觉—语言—动作模型（VLA）、世界动作模型、长时程任务展开。
+    - paragraph: 研究背景章节指出现有工作在世界动作模型、机器人操作、结构化记忆、机器人操作代理相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节主要覆盖生成式动作建模、多时间跨度与滚动执行、模型架构、训练目标、实时推理与部署、条件信息与记忆等部分；具体实现细节绑定至原文证据。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文在“4.2 Main Results on RoboTwin 2.0”相关结果中，报告了数值：47.94%、48.52%、37.50%、39.11%、34.4%、39.84%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 论文全文报告：在官方 LIBERO-Para上取得 80.7% 的成绩。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - heading "新研究：机器人操作、世界模型" [level=3]:
+      - link "新研究：机器人操作、世界模型":
+        - /url: http://arxiv.org/abs/2612.29441v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 世界模型 / 机器人操作
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning, arXiv:2612.29441v1"':
+        - /url: http://arxiv.org/abs/2612.29441v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:59（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕机器人操作、世界模型展开。
+    - paragraph: 研究背景章节指出现有工作在机器人操作、未见环境、世界模型相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节明确讨论了世界模型；具体机制以该段原文证据为准。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文在“4.3 Simulated Experiments”相关结果中，报告了数值：70%、100%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 论文全文报告：在makes the pineapple appear aligned with the gripper despite上取得 100% 的任务成功率。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - heading "新研究：可微分世界模型、世界模型、人形机器人" [level=3]:
+      - link "新研究：可微分世界模型、世界模型、人形机器人":
+        - /url: http://arxiv.org/abs/2612.29267v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 人形机器人 / 世界模型 / 仿真
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models, arXiv:2612.29267v1"':
+        - /url: http://arxiv.org/abs/2612.29267v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 01:57（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕可微分世界模型、世界模型、人形机器人展开。
+    - paragraph: 研究背景章节指出现有工作在评测基准、人形机器人、机器人策略相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节明确讨论了世界模型、机器人策略；具体机制以该段原文证据为准。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文报告：在Sec. III-D上取得 14% 的成绩。
+    - paragraph: 论文全文在“IV-B 3 Results”相关结果中，报告了数值：93%、73%、84%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - heading "新研究：世界模型、机器人策略" [level=3]:
+      - link "新研究：世界模型、机器人策略":
+        - /url: http://arxiv.org/abs/2612.29261v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 世界模型
+    - paragraph:
+      - strong: 论文来源：
+      - link "Imitative Autonomous Play for Robotic World Model Data Collection, arXiv:2612.29261v1":
+        - /url: http://arxiv.org/abs/2612.29261v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 01:55（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕世界模型、机器人策略展开。
+    - paragraph: 研究背景章节指出现有工作在富接触操作、机器人操作、世界模型相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节明确讨论了世界模型、机器人策略；具体机制以该段原文证据为准。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 局限性/讨论章节重点涉及世界模型等边界，具体限制以该段原文为准。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - heading "新研究：机器人操作、机器人策略" [level=3]:
+      - link "新研究：机器人操作、机器人策略":
+        - /url: http://arxiv.org/abs/2612.29330v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 机器人操作
+    - paragraph:
+      - strong: 论文来源：
+      - link "Flow Policy Optimization with Steerable Editing, arXiv:2612.29330v1":
+        - /url: http://arxiv.org/abs/2612.29330v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:29（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕机器人操作、机器人策略展开。
+    - paragraph: 研究背景章节指出现有工作在机器人策略相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节主要覆盖数据与表示流程等部分；具体实现细节绑定至原文证据。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文在“5.1 Experimental setup”相关结果中，报告了数值：10%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 论文全文在“D.2 Tasks and evaluation”相关结果中，报告了数值：10%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 局限性/讨论章节重点涉及机器人操作、机器人策略等边界，具体限制以该段原文为准。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - heading "新研究：机器人操作、机器人策略" [level=3]:
+      - link "新研究：机器人操作、机器人策略":
+        - /url: http://arxiv.org/abs/2612.29411v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 机器人操作
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "What Your Policy Cannot See: Robot Data Curation via Observability Estimation, arXiv:2612.29411v1"':
+        - /url: http://arxiv.org/abs/2612.29411v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:56（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕机器人操作、机器人策略展开。
+    - paragraph: 研究背景章节指出现有工作在机器人策略相关方面仍存在不足或挑战。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - heading "新研究：测试阶段方法、机器人策略" [level=3]:
+      - link "新研究：测试阶段方法、机器人策略":
+        - /url: http://arxiv.org/abs/2612.29285v1
+    - paragraph:
+      - strong: 优先级：
+      - text: A 级（值得关注）
+    - paragraph:
+      - strong: 主分类：
+      - text: 机器人基础模型 / 仿真
+    - paragraph:
+      - strong: 论文来源：
+      - 'link "PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos, arXiv:2612.29285v1"':
+        - /url: http://arxiv.org/abs/2612.29285v1
+    - paragraph:
+      - emphasis: 原文发布时间：2026-12-18 02:05（北京时间）
+    - paragraph:
+      - strong: 一、研究背景与研究现状
+    - paragraph: 这篇论文围绕测试阶段方法、机器人策略展开。
+    - paragraph: 论文设置了研究背景/引言章节，用来说明研究动机和现有工作的不足。
+    - paragraph: 论文将这一问题放在语义感知、环境变化与机器人执行相互关联的背景下讨论，强调既有方法在复杂任务中的能力边界和适用条件。
+    - paragraph: 研究背景的价值在于明确现有路线为何难以直接满足目标需求，并为后续的方法设计、实验选择和局限说明建立问题依据。
+    - paragraph:
+      - strong: 二、方法思路
+    - paragraph: 方法章节明确讨论了测试阶段方法、机器人策略；具体机制以该段原文证据为准。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph: 方法章节需要同时说明输入表示、核心模型与执行过程之间的关系，使读者能够理解各组成部分如何共同服务目标任务。
+    - paragraph: 在技术路线层面，模型结构、训练目标和推理或执行方式应当相互配合；具体模块名称、参数和训练设置以论文绑定证据段落为准。
+    - paragraph: 正文不对原文未清晰给出的公式、参数量和实现细节作推断，而是保留可定位的章节证据，供审核人和研究人员进一步核对。
+    - paragraph:
+      - strong: 三、实验结论
+    - paragraph: 论文全文在“Quantitative Results on In-the-Wild Data.”相关结果中，报告了数值：43%。对应 Baselines 与设置需结合证据段落核对。
+    - paragraph: 论文设置了局限性或讨论章节，说明适用范围与尚未解决的问题。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - paragraph: 规则模式只汇总可以从本地全文证据中逐字核对的结果与限制，不对缺失指标作推断，也不把有限实验扩展为普遍结论。
+    - paragraph: 实验结论需要区分论文明确报告的结果、适用的实验设置以及尚未验证的边界。
+    - heading "三、今日技术观察" [level=2]
+    - paragraph: 本期样本中，VLA 与预测性表示、动力学或世界动作模型同时出现；相关论文关注的重点从“直接生成动作”延伸到几何约束、记忆、动作抽象和部署后的适配。 灵巧操作方向覆盖跨本体执行、乐器操作和第一人称示范数据等线索，但要判断泛化性和样本效率，仍需补充原文中的数据集、基线和数值结果。 长时程任务相关材料强调短动作片段如何衔接成完整过程，以及基础规划模型与低频、高频控制器如何分工。 以上是基于本期已核验来源的线索归纳，不代表行业整体趋势，也不替代原文实验和工程复现。
+    - heading "四、来源与说明" [level=2]
+    - list:
+      - 'link "EgoCraft: A Recipe for Turning Human Experience into Robot Skills"':
+        - /url: http://arxiv.org/abs/2612.29351v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - 'link "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation"':
+        - /url: http://arxiv.org/abs/2612.29342v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - 'link "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning"':
+        - /url: http://arxiv.org/abs/2612.29441v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - 'link "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models"':
+        - /url: http://arxiv.org/abs/2612.29267v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - link "Imitative Autonomous Play for Robotic World Model Data Collection":
+        - /url: http://arxiv.org/abs/2612.29261v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - link "Flow Policy Optimization with Steerable Editing":
+        - /url: http://arxiv.org/abs/2612.29330v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - 'link "What Your Policy Cannot See: Robot Data Curation via Observability Estimation"':
+        - /url: http://arxiv.org/abs/2612.29411v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+      - 'link "PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos"':
+        - /url: http://arxiv.org/abs/2612.29285v1
+      - text: ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - list:
+      - listitem: 本稿只使用本期成功采集并通过逐字证据、URL 与标题核验的来源；未取得的实验结果、依赖或第三方验证会明确标为“当前材料未提供”。
+      - listitem: 规则导读不会补写来源中不存在的指标；正式发布前必须由审核人核对原文并明确批准。
+      - listitem: 模板版本：v1。
+  - heading "自动质量门禁" [level=2]
+  - paragraph: 确定性检查不可由模型覆盖；点击“保存”后显示最新版本的问题。
+  - generic: 确定性质量门禁已通过；仍需人工核对来源与专业判断。
+  - complementary:
+    - heading "运行摘要" [level=2]
+    - paragraph:
+      - text: 来源尝试：
+      - strong: "4"
+    - paragraph:
+      - text: 审计事件：
+      - strong: "7"
+    - paragraph: 可在任务 JSON 接口或命令行查看完整阶段与错误摘要。
+    - heading "来源与证据" [level=2]
+    - strong: "PhysPony: Physics-Aware Global Horse Motion Reconstruction from In-the-Wild Videos"
+    - generic: item-002c3145ba929d
+    - paragraph: 发布：2026-12-17T18:05:03Z ｜ 更新：2026-12-17T18:05:03Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29285v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: "We begin by estimating camera trajectories using FastVGGT, a foundation model for video-based global geometry reconstruction. FastVGGT predicts camera translations r ^ t ∈ ℝ 3 \\hat{r}_{t}\\in\\mathbb{R}^{3} and orientations R ^ t ∈ S O ( 3 ) \\hat{R}_{t}\\in SO(3) over arbitrary temporal windows. To promote continuity across windows, we process the video in overlapping segments of length W = 20 W=20 with stride 5 5 , and align the resulting camera poses via iterative closest point (ICP) ( Zhang et al., 2021 ) on the recovered root trajectories. This reduces discontinuities and produces a consistent orientation across segments."
+      - text: fulltext_html · 4.1. Global Trajectory Estimation / paragraph 31
+    - blockquote:
+      - text: "Because FastVGGT estimates are defined only up to scale and are subject to weak-perspective ambiguity, we recover metric scale by following TRAM ( Wang et al., 2024 ) and aligning the predicted trajectories to metric depth maps from UniDepthV2 ( Piccinelli et al., 2025 ) . Given estimated depths d ^ t \\hat{d}_{t} and metric depths d t metric d_{t}^{\\text{metric}} , we compute a global scale factor s s by minimizing:"
+      - text: fulltext_html · 4.1. Global Trajectory Estimation / paragraph 32
+    - blockquote:
+      - text: "(1) | s ∗ = arg ⁡ min ⁡ ∑ t s ⁡ ‖ s ⋅ d ^ t − d t metric ‖ 2 s^{*}=\\arg\\min_{s}\\sum_{t}\\|s\\cdot\\hat{d}_{t}-d_{t}^{\\text{metric}}\\|^{2}"
+      - text: fulltext_html · 4.1. Global Trajectory Estimation / paragraph 33
+    - blockquote:
+      - text: "The resulting transformation, parameterized by scale s s , rotation R R , and translation t t , is applied to transform root trajectories from camera-space to global space. We denote the per-frame camera-to-world transformations as { g t } t = 1 T \\{g_{t}\\}_{t=1}^{T} ."
+      - text: fulltext_html · 4.1. Global Trajectory Estimation / paragraph 34
+    - blockquote:
+      - text: "With the camera-to-world transformation established, we next estimate per-frame articulation and shape in camera space. Motion reconstruction from in-the-wild videos is inherently ambiguous due to occlusions, limited viewpoints, and the absence of ground-truth 3D supervision. Our key insight is that, in the absence of reliable motion priors, reconstruction can be effectively constrained by strong pose priors. To this end, we distill knowledge from Dessie ( Li et al., 2024d ) , which encodes a mocap-informed, template-based pose prior for single-image animal pose prediction. Concretely, we freeze the Dessie image encoders and train a cross-frame motion fusion transformer F ϕ F_{\\phi} that operates on latent features z t z_{t} extracted from video frames. The transformer aggregates temporal information to produce a consistent sequence-level shape β ^ \\hat{\\beta} along with per-frame articulations ( θ ^ t , π ^ t ) (\\hat{\\theta}_{t},\\hat{\\pi}_{t}) ."
+      - text: fulltext_html · 4.2. Distilling Pose Priors for Local Motion Reconstruction / paragraph 35
+    - strong: Tadinu/awesome_mujoco
+    - generic: item-1390459c43b99e
+    - paragraph: 发布：2025-06-19T21:20:31Z ｜ 更新：2026-12-18T07:17:07Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub VLA":
+        - /url: https://github.com/Tadinu/awesome_mujoco
+    - blockquote:
+      - text: "> NOTE: Please use the \"Outline\" menu button (three horizontal lines with bullets) at the top right of README for easy navigation!"
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "# Awesome MuJoCo - https://github.com/google-deepmind/mujoco - https://github.com/google-deepmind/dm_control - https://github.com/google-deepmind/dm_robotics # Studio - [MuJoCo Studio](https://mujoco.readthedocs.io/en/stable/studio/index.html) https://github.com/google-deepmind/mujoco/tree/main/studio A Python and C++ SDK for building interactive simulations, research tools, and custom visualizers that run in a native desktop window or in a web browser with no changes to user code -> Possibly used together with: - [Google Colab](https://colab.research.google.com/github/googlecolab/colabtools/blob/master/notebooks/colab-github-demo.ipynb) - [Github Codespaces](https://github.com/features/codespaces) - [HuggingFace Spaces](https://huggingface.co/docs/hub/spaces-overview) - [Robot-ish](https://www.youtube.com/@Robot-ish/shorts) # Playground - [MuJoCo Playground](https://playground.mujoco.org) https://github.com/google-deepmind/mujoco_playground An open-source library for sim and real robot demos on top of MuJoCo - [reaf-sim](https://reaf-sim.readthedocs.io) https://github.com/google-deepmind/reaf-sim Native MuJoCo environment authoring framework built for robotics # IN-BROWSER - https"
+      - text: readme · readme.chunk.2
+    - blockquote:
+      - text: Apache-2.0.
+      - text: readme · readme.chunk.3
+    - blockquote:
+      - text: "- https://github.com/asu-iris/comfree_warp A GPU-Parallel analytical contact physics engine based on MjWarp - https://github.com/yifanzhu95/contact_model_study A study on contact models for planning - https://github.com/martius-lab/lodos A research codebase for running massively parallelized simulations of rigid-body dynamics with contact # Rollout - https://mujoco.readthedocs.io/en/stable/python.html#pyrollout - https://mujoco.readthedocs.io/en/latest/python.html#code-sample-open-loop-rollout - [![](https://img.shields.io/badge/MJ-Rollout-gray?style=flat-square&logo=googlecolab)](https://github.com/google-deepmind/mujoco/blob/main/python/rollout.ipynb) ## Rollout: Batch - https://github.com/kevinzakka/mjbatch already integrated into MJ - https://mujoco.readthedocs.io/en/stable/python.html#batch - https://mujoco.readthedocs.io/en/stable/programming/simulation.html#sibatch - https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#batchedsimulation - https://github.com/tailong-wu/microduck-mjbatch # MJCF - [Model editing](https://mujoco.readthedocs.io/en/stable/python.html#model-editing) - [Relationship to PyMJCF & binding](https://mujoco.readthedocs.io/en/stable/pytho"
+      - text: readme · readme.chunk.4
+    - blockquote:
+      - text: "This makes `model.geom('abc').pos/quat & model.mesh_vert/mesh_face` be different from their settings in XML!"
+      - text: readme · readme.chunk.5
+    - blockquote:
+      - text: "In that case, use `MjSpec` to read those instead."
+      - text: readme · readme.chunk.6
+    - strong: zapplyjobs/awesome-ml-internships-2027
+    - generic: item-253cb0858dac96
+    - paragraph: 发布：2022-08-04T04:35:49Z ｜ 更新：2026-12-18T07:46:54Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub Robotics":
+        - /url: https://github.com/zapplyjobs/awesome-ml-internships-2027
+    - blockquote:
+      - text: "# AI & Machine Learning Internships 2027 🚀 Live AI, machine learning, and data science internships for students, refreshed through the Zapply job pipeline."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "| Seattle, WA | 1w | ✅ Sponsor | [ ](https://www.amazon.jobs/en/jobs/10623992/applied-scientist-intern-prime-air-flight-sciences-vehicle-design-modeling-test-vehicle-design-test-prime-air-dev?utm_source=zapply) | | **XPENG Motors** | Research Scientist Intern — Foundation Models, World Models, and Closed-Loop RL | Santa Clara, CA | 1w | | [ ](https://job-boards.greenhouse.io/xpengmotors/jobs/8975276002?utm_source=zapply) | | **Waymo** | 2027 Summer Intern, MS/PhD, Waymo Planner Technology - Machine Learning Engineer | Mountain View, California | 1w | ✅ Sponsor | [ ](https://careers.withwaymo.com/jobs?gh_jid=8458009&utm_source=zapply) | | **Intuitive** | Computer Vision Engineering Intern | Sunnyvale, CA | 1w | ✅ Sponsor | [ ](https://jobs.smartrecruiters.com/Intuitive/744000165830379?utm_source=zapply) | | **Seven Research** | Machine Learning Engineer - Summer Intern | New York | 1w | | [ ](https://job-boards.greenhouse.io/sevenresearch/jobs/5503416008?utm_source=zapply) | | **NVIDIA** | Agentic AI Engineer Intern - Summer 2027 | US, CA, Santa Clara | 1w | ✅ Sponsor | [ ](https://nvidia.wd5.myworkdayjobs.com/nvidiaexternalcareersite/job/US-CA-Santa-Clara/Agentic-AI-Engineer-Intern"
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "| Ann Arbor, MI | 2w | ✅ Sponsor | [ ](https://kla.wd1.myworkdayjobs.com/Search/job/Ann-Arbor-MI/Internship--Machine-Learning---AI-Intern--Physics-Informed-Modeling-of-Wafer-Shape-and-Bonding-Induced-Overlay_2642804-2?utm_source=zapply) | | **KLA** | Computer Vision / Algorithm Engineering Intern | Milpitas, CA | 2w | ✅ Sponsor | [ ](https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Computer-Vision---Algorithm-Engineering-Intern_2643019?utm_source=zapply) | | **Micron Technology** | Intern - AI Engineer Platform | Boise, ID - Main Site | 2w | ✅ Sponsor | [ ](https://micron.wd1.myworkdayjobs.com/external/job/Boise-ID---Main-Site/Intern----AI-Engineer-Platform_JR115934?utm_source=zapply) | | **ABB** | AI Engineering, Business Systems Intern- Summer 2027 | USA, NC, Cary | 2w | ✅ Sponsor | [ ](https://abb.wd3.myworkdayjobs.com/external_career_page/job/USA-NC-Cary/AI-Engineering--Business-Systems-Intern--Summer-2027_JR00048714?utm_source=zapply) | | **ABB** | AI Engineering, ERP Intern- Summer 2027 | USA, NC, Cary | 2w | ✅ Sponsor | [ ](https://abb.wd3.myworkdayjobs.com/external_career_page/job/USA-NC-Cary/AI-Engineering--ERP-Intern--Summer-2027_JR00048711?utm_source=zapply) | |"
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "| 2w | | [ ](https://micron.eightfold.ai/careers/job/45166482?utm_source=zapply) | | **Moloco** | Machine Learning Engineer Intern (2027 Summer U.S.) | Menlo Park, California, United..."
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "| 2w | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/moloco/jobs/8220103003?utm_source=zapply) | | **Microsoft** | Applied Scientist: Internship Opportunities, Turing | Redmond, Washington, United States | 2w | ✅ Sponsor | [ ](https://apply.careers.microsoft.com/careers/job/1970393557050150?utm_source=zapply) | | **Microsoft** | Software Engineer: AI/ML & LLM Intern Opportunities for University Students, Redmond | Redmond, Washington, United States | 2w | ✅ Sponsor | [ ](https://apply.careers.microsoft.com/careers/job/1970393556922929?utm_source=zapply) | | **Texas Instruments** | Machine Learning Research Engineering Intern - Kilby Labs | Dallas, TX, United States | 2w | ✅ Sponsor | [ ](https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020328?utm_source=zapply) | | **Intuitive** | AI/ML E"
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "--- ## **Website & Autofill Extension** [![Apply to jobs in seconds with Zapply.](images/apply-faster-banner.png)](https://app.zapply.jobs/onboarding/?ref=gh-awesome-ml-internships-2027) Explore Zapply's website and check out: - Our Chrome extension, which autofills job applications in seconds."
+      - text: readme · readme.chunk.2
+    - strong: RainbowNebula/robot-paper-daily
+    - generic: item-2c57841059d45a
+    - paragraph: 发布：2025-09-08T09:44:02Z ｜ 更新：2026-12-18T07:23:17Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub VLA":
+        - /url: https://github.com/RainbowNebula/robot-paper-daily
+    - blockquote:
+      - text: "# arXiv Robot 领域论文汇总（共597篇） > 说明：仅显示最近五个有数据的 arXiv 日期；最新日期默认展开。"
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: Accepted and presented at the 25th IEEE International Conference on Machine Learning and Applications (ICMLA 2026), Rochester, MI, October 5-7, 2026.
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "Code and simulation assets: this https URL | [PDF](https://arxiv.org/pdf/2612.29172) | [code1](https://github.com/bfitz-research/incomplete-map-navigation-lvlm) | - | 总结 大模型总结失败 | | Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference | Siyuan Yang | | [PDF](https://arxiv.org/pdf/2612.29141) | - | - | 总结 大模型总结失败 | | Multi-Robot Pushing with Differential Drive Dynamics in Cluttered Scenes | Tilman Burghoff | | [PDF](https://arxiv.org/pdf/2612.29101) | - | - | 总结 大模型总结失败 | | HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks | Baorui Ma | | [PDF](https://arxiv.org/pdf/2612.29099) | - | - | 总结 大模型总结失败 | | PEAR-Go: Learning to Use Robots Efficiently | Zigeng Chen | detail Work in progress."
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "Code is available at: this https URL | [PDF](https://arxiv.org/pdf/2612.29072) | [code1](https://github.com/czg1225/PEAR-Go) | - | 总结 大模型总结失败 | | URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes | Haozhe Jia | | [PDF](https://arxiv.org/pdf/2612.29055) | - | - | 总结 大模型总结失败 | | Some Robots Downstairs: Do robots have a place in Sterile Processing?"
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "| Raghavasimhan Sankaranarayanan | | [PDF](https://arxiv.org/pdf/2612.29047) | - | - | 总结 大模型总结失败 | | DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising | Yuanhao Guo | detail ."
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "Code: this https URL | [PDF](https://arxiv.org/pdf/2612.29037) | [code1](https://github.com/iPPLab/DirectAct) | - | 总结 大模型总结失败 | | Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction | Shilong Zou | detail Project page: this https URL | [PDF](https://arxiv.org/pdf/2612.28983) | [code1](https://zoushilong1024.github.io/Pelican-Sim2.0/) | - | 总结 大模型总结失败 | | Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation | Chaoyue Fei | detail ."
+      - text: readme · readme.chunk.14
+    - strong: "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation"
+    - generic: item-3353336e9e01f2
+    - paragraph: 发布：2026-12-17T18:34:37Z ｜ 更新：2026-12-17T18:34:37Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29342v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: 1]Peking University \contribution [†]Corresponding author \checkdata [ Project Page] https://dagroup-pku.github.io/SwiftWAM/ \checkdata [ GitHub Repo] https://github.com/DAGroup-PKU/SwiftWAM \checkdata [ Corresponding Author] Daquan Zhou
+      - text: fulltext_html · Main text / paragraph 2
+    - blockquote:
+      - text: "The world model v θ v_{\\theta} is a DiT-style Transformer trained from random initialization using linear flow matching ( τ = 0 \\tau{=}0 for Gaussian noise, τ = 1 \\tau{=}1 for clean features). To support smooth near-term refinement alongside single-step far-goal reconstruction, we apply a noise-biased shifted schedule (fixed α = 13 \\alpha=13 ):"
+      - text: fulltext_html · Rolling Flow-Matching Training. / paragraph 20
+    - blockquote:
+      - text: "σ α ( u ) = u α − ( α − 1 ) u , u ∈ [ 0 , 1 ] . \\sigma_{\\alpha}(u)\\;=\\;\\frac{u}{\\alpha-(\\alpha-1)u},\\qquad u\\in[0,1]. | (1)"
+      - text: fulltext_html · Rolling Flow-Matching Training. / paragraph 21
+    - blockquote:
+      - text: "During training, each sample uses a monotonic rolling noise profile with probability p roll = 0.5 p_{\\text{roll}}=0.5 : we draw u 0 , … , u M − 1 ∼ i.i.d. 𝒰 ⁡ ( 0 , 1 ) u_{0},\\dots,u_{M-1}\\stackrel{{\\scriptstyle\\text{i.i.d.}}}{{\\sim}}\\mathcal{U}(0,1) , sort them in descending order u ( 0 ) ≥ ⋯ ≥ u ( M − 1 ) u_{(0)}\\geq\\dots\\geq u_{(M-1)} , and set τ j = σ α ( u ( j ) ) \\tau_{j}=\\sigma_{\\alpha}(u_{(j)}) so near slots are always cleaner than far slots. With probability 1 − p roll 1-p_{\\text{roll}} , all slots share a synchronous time τ j = τ 0 \\tau_{j}=\\tau_{0} to cover episode cold starts. Forming linear interpolants 𝐱 j ( τ j ) = ( 1 − τ j ) ϵ j + τ j 𝐳 t + k j \\mathbf{x}_{j}^{(\\tau_{j})}=(1-\\tau_{j})\\boldsymbol{\\epsilon}_{j}+\\tau_{j}\\mathbf{z}_{t+k_{j}} ( ϵ j ∼ 𝒩 ⁡ ( 𝟎 , 𝐈 ) \\boldsymbol{\\epsilon}_{j}\\sim\\mathcal{N}(\\mathbf{0},\\mathbf{I}) ) and target velocities 𝐯 j ⋆ = 𝐳 t + k j − ϵ j \\mathbf{v}_{j}^{\\star}=\\mathbf{z}_{t+k_{j}}-\\boldsymbol{\\epsilon}_{j} , we minimize the horizon-weighted velocity loss:"
+      - text: fulltext_html · Rolling Flow-Matching Training. / paragraph 22
+    - blockquote:
+      - text: "ℒ WM ( θ ) = 𝔼 t , 𝝉 , ϵ [ 1 M ∑ j = 0 M − 1 w j ‖ v θ ( 𝐗 ( 𝝉 ) , 𝝉 , 𝒞 t , 𝐞 ℓ ) j − 𝐯 j ⋆ ‖ 2 2 ] , \\mathcal{L}_{\\text{WM}}(\\theta)\\;=\\;\\mathbb{E}_{t,\\,\\boldsymbol{\\tau},\\,\\boldsymbol{\\epsilon}}\\!\\left[\\frac{1}{M}\\sum_{j=0}^{M-1}w_{j}\\,\\big\\|v_{\\theta}\\big(\\mathbf{X}^{(\\boldsymbol{\\tau})},\\boldsymbol{\\tau};\\,\\mathcal{C}_{t},\\mathbf{e}_{\\ell}\\big)_{j}-\\mathbf{v}_{j}^{\\star}\\big\\|_{2}^{2}\\right], | (2)"
+      - text: fulltext_html · Rolling Flow-Matching Training. / paragraph 23
+    - strong: "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training"
+    - generic: item-3da8c7e5c96c5f
+    - paragraph: 发布：2026-12-17T17:58:32Z ｜ 更新：2026-12-17T17:58:32Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 仅摘要
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29272v1
+    - blockquote:
+      - text: Obtaining high-performance, deployable robot policies from real-world interaction remains costly in time, computation, and human effort.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: We present DexLoop, an asynchronous edge-cloud infrastructure for efficient real-robot policy post-training.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: DexLoop decouples robot execution from cloud-side learning, enabling asynchronous real-world interaction and policy improvement.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: In single-task evaluations on Dexmal Mirror robots, policies post-trained with DexLoop achieve 95.0% average autonomous success on 10 tasks from RoboChallenge Table30 V2 and 93.1% across 16 challenging manipulation tasks spanning long-horizon, deformable-object, contact-rich, and open-set scenarios.
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training"
+      - text: title · title
+    - strong: "What Your Policy Cannot See: Robot Data Curation via Observability Estimation"
+    - generic: item-501dda588c14fc
+    - paragraph: 发布：2026-12-17T18:56:28Z ｜ 更新：2026-12-17T18:56:28Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29411v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: Algorithm 1 FOCUS
+      - text: fulltext_html · 4.2 Auxiliary Information for Observability / paragraph 35
+    - blockquote:
+      - text: We instantiate FOCUS with two sources of auxiliary information. Both variants condition on the same current observation O O . They differ in the camera and timestep used for scoring.
+      - text: fulltext_html · 4.2 Auxiliary Information for Observability / paragraph 36
+    - blockquote:
+      - text: "We set O aux = E O_{\\mathrm{aux}}=E , where E E is a synchronized exterior camera view excluded from the policy input. The expected transition score is − I ⁡ ( A ; E ∣ O ) -I(A;E\\mid O) . For example, a side view may reveal a target that the gripper obscures in the policy view. If this additional view helps predict the demonstrated action, the score decreases."
+      - text: fulltext_html · 4.2 Auxiliary Information for Observability / paragraph 37
+    - blockquote:
+      - text: "We set O aux = O hist O_{\\mathrm{aux}}=O_{\\mathrm{hist}} , where O hist O_{\\mathrm{hist}} is an image from one of the policy’s cameras recorded k > 0 k>0 timesteps earlier in the same trajectory. The expected transition score is − I ⁡ ( A ; O hist ∣ O ) -I(A;O_{\\mathrm{hist}}\\mid O) . For example, an earlier observation may show the target just before the gripper obscures it. The score decreases when this observation helps predict the current action. History can also reveal motion cues that a single frame cannot capture."
+      - text: fulltext_html · 4.2 Auxiliary Information for Observability / paragraph 38
+    - blockquote:
+      - text: "We compute an observability score s t s_{t} for each transition with an available auxiliary observation. We filter at the trajectory level rather than removing individual transitions for two reasons. First, transition-level estimates can be noisy, making individual-transition filtering unstable. Second, a low-observability transition may result from preceding behavior that leads the system into a poorly observed state, so removing only that transition retains the behavior that produced it. We therefore use the trajectory as the unit of data curation."
+      - text: fulltext_html · 4.3 Observability-Based Trajectory Filtering / paragraph 39
+    - strong: zapplyjobs/Internships-2027
+    - generic: item-52672f98782454
+    - paragraph: 发布：2018-03-11T02:34:38Z ｜ 更新：2026-12-18T07:46:55Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub Robotics":
+        - /url: https://github.com/zapplyjobs/Internships-2027
+    - blockquote:
+      - text: "# Internships 2027 🚀 Internships across tech, business, healthcare, and more for students, updated every 10 minutes."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "| 11h | | [ ](https://job-boards.greenhouse.io/schonfeld/jobs/8498389?utm_source=zapply) | | **Intuitive** | Software Engineering Intern | Sunnyvale, CA | 12h | ✅ Sponsor | [ ](https://jobs.smartrecruiters.com/Intuitive/744000167742699?utm_source=zapply) | | **Planet** | Intern, Geometric Software Engineer | San Francisco, CA | 13h | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/planetlabs/jobs/8458485?utm_source=zapply) | | **Planet** | Intern, Radiometry Software Engineering - Calibration & Validation | San Francisco, CA | 13h | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/planetlabs/jobs/8496900?utm_source=zapply) | | **Boston Scientific** | Software Test Engineer Intern | Waltham, US-MA, USA | 15h | | [ ](https://bostonscientific.eightfold.ai/careers/job/563602813568250?utm_source=zapply) | | **The New York Times** | Cybersecurity Intern | New York, NY | 17h | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/thenewyorktimes/jobs/4765079005?utm_source=zapply) | | **ASML** | Internship - Application Software QA Engineer | San Jose, CA, USA | 1d | ✅ Sponsor | [ ](https://asml.wd3.myworkdayjobs.com/asmlext1/job/San-Jose-CA-USA/Internship---Application-Software-QA-Engineer_J-"
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "| 1d | | [ ](https://nwis.wd12.myworkdayjobs.com/NW/job/AL600-600-Boulevard-South-Huntsville-AL/Software-Developer-Intern-Coop_JR102348?utm_source=zapply) | | **State Street** | AI Security & Cybersecurity, Technology Intern - Full-time Internship (Jan -June 2027) | Austin Texas | 1d | ✅ Sponsor | [ ](https://statestreet.wd1.myworkdayjobs.com/Global/job/Austin-Texas/AI-Security---Cybersecurity--Technology-Intern---Full-time-Internship--Jan--June-2027-_R-801284?utm_source=zapply) | | **Antares** | Systems Engineering Intern - Summer 2027 | Los Angeles | 1d | | [ ](https://jobs.ashbyhq.com/Antares/08f923d7-9989-4e4e-8e45-81dbfb95e483?utm_source=zapply) | | **Handshake** | Software Engineer Intern | San Francisco, CA | 1d | | [ ](https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774?utm_source=zapply) | | **Vertiv** | Test Engineering Intern (Summer 2027) | Huntsville, AL, United States | 1d | ✅ Sponsor | [ ](https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20284957?utm_source=zapply) | | **General Atomics** | Intern - Software Engineer | Charlottesville, Virginia | 1d | | [ ](https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoa"
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "| 1d | | [ ](https://boards.greenhouse.io/andurilindustries/jobs/5275839007?gh_jid=5275839007&utm_source=zapply) | | **Olsson** | Quality Assurance/Commissioning Student Internship | Pampa, TX | 1d | | [ ](https://job-boards.greenhouse.io/olsson/jobs/5512567008?utm_source=zapply) | | **CVS Health** | Innovation & Technology Internship-Software Engineering:Platform & Applications-Summer2027 Undergrad | AZ Scottsdale | 2d | ✅ Sponsor | [ ](https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/job/AZ---Scottsdale/Innovation-Technology-Internship-Software-Engineering--Platform---Applications-Summer-2027-Undergrad_R1081193?utm_source=zapply) | | **Plains GP Holdings** | Intern, Cybersecurity and Risk | Houston, TX | 2d | | [ ](https://plains.wd1.myworkdayjobs.com/plains/job/Houston-TX/Intern--Cybersecurity-and-Risk_R0015348-1?utm_source=zapply) | | **Motorola Solutions** | Communications Systems Engineering Intern (2027 Internship) - In Office | Allen, TX | 2d | ✅ Sponsor | [ ](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Allen-TX-TX139/Communications-Systems-Engineering-Intern--2027-Internship----In-Office_R70065?utm_source=zapply) | | **KLA** | AI/ML Software Engin"
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "| 3d | ✅ Sponsor | [ ](https://jobs.ashbyhq.com/skydio/d0434556-f668-45f5-a20f-8cebc9565a52?utm_source=zapply) | | **Northrop Grumman** | 2027 Software Engineer Intern - Baltimore MD | United States-Maryland-Linthicum"
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "--- ## **Website & Autofill Extension** [![Apply to jobs in seconds with Zapply.](images/apply-faster-banner.png)](https://app.zapply.jobs/onboarding/?ref=gh-internships) Explore Zapply's website and check out: - Our Chrome extension, which autofills job applications in seconds."
+      - text: readme · readme.chunk.2
+    - strong: "EgoCraft: A Recipe for Turning Human Experience into Robot Skills"
+    - generic: item-5f295b32b2ff7a
+    - paragraph: 发布：2026-12-17T18:38:59Z ｜ 更新：2026-12-17T18:38:59Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29351v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: TECHNICAL REPORT
+      - text: fulltext_html · Main text / paragraph 2
+    - blockquote:
+      - text: December 2026
+      - text: fulltext_html · Main text / paragraph 3
+    - blockquote:
+      - text: "EgoCraft: A Recipe for Turning Human Experience into Robot Skills"
+      - text: fulltext_html · Main text / paragraph 4
+    - blockquote:
+      - text: Contributors and Affiliations
+      - text: fulltext_html · Main text / paragraph 5
+    - blockquote:
+      - text: "Figure 1: EgoCraft turns human experience into transferable robot skills. Left: Our raw data sources consist of egocentric human videos, a limited amount of real-robot data, and publicly available datasets. An automated data processing pipeline is devised to transform these raw data into embodied question answering pairs. Center: EgoCraft is designed as a unified architecture to enable co-training on heterogeneous data sources, jointly optimizing action prediction, future visual prediction, and embodied VQA objectives. Right: Through pre-training on egocentric data, EgoCraft achieves remarkable performance against π 0.5 \\pi_{0.5} , including few-shot adaptation, dexterous manipulation, and long-horizon execution."
+      - text: fulltext_html · Main text / paragraph 6
+    - strong: "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents"
+    - generic: item-61cc7c7b9c8307
+    - paragraph: 发布：2026-12-17T17:00:35Z ｜ 更新：2026-12-17T17:00:35Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/
+    - blockquote:
+      - text: Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: Developers are combining frontier AI models with NVIDIA Omniverse libraries to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: Developers direct AI agents through [&#8230;]
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents"
+      - text: title · title
+    - strong: NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI
+    - generic: item-6c6bb208d10cb8
+    - paragraph: 发布：2026-12-01T18:00:22Z ｜ 更新：2026-12-01T18:00:22Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/
+    - blockquote:
+      - text: Amazon EC2 P7 UltraServers and instances powered by the NVIDIA Vera Rubin platform, including Vera Rubin NVL72 systems, are now generally available, expanding AWS customers’ access to accelerated computing for model training, inference and agentic AI.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: The new EC2 P7 UltraServers and instances give customers access to NVIDIA’s latest infrastructure through the AWS services and [&#8230;]
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI
+      - text: title · title
+    - strong: "Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season"
+    - generic: item-81990134132e36
+    - paragraph: 发布：2026-11-23T17:00:08Z ｜ 更新：2026-11-23T17:00:08Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/nvidia-technologies-holidays-2026/
+    - blockquote:
+      - text: The elves don’t have to be the only ones busy in the workshop this holiday season.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: With the lights twinkling and the gift wrap out, it’s the perfect time to give someone — or yourself — a spark to take a hobby to the next level.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: For some, that means diving into a new game.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: "[&#8230;]"
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: "Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season"
+      - text: title · title
+    - strong: zapplyjobs/New-Grad-Jobs-2027
+    - generic: item-84f3f52c821cf7
+    - paragraph: 发布：2022-11-01T19:50:22Z ｜ 更新：2026-12-18T07:46:54Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub Robotics":
+        - /url: https://github.com/zapplyjobs/New-Grad-Jobs-2027
+    - blockquote:
+      - text: "# New Grad Jobs 2027 🚀 New grad, intern/co-op, and adjacent early-career roles across tech, finance, healthcare, and more, updated every 10 minutes."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "| 11h | | [ ](https://job-boards.greenhouse.io/schonfeld/jobs/8498389?utm_source=zapply) | | **Eaton** | Product Manager - Power Conversation & Protection | Ellisville, Missouri, USA, 63021 | 11h | | [ ](https://eaton.eightfold.ai/careers/job/687240739435?utm_source=zapply) | | **Samsara** | Applied Product Manager, AI Agents | Remote - DC | 12h | ✅ Sponsor | [ ](https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071&utm_source=zapply) | | **Intuitive** | Software Engineering Intern | Sunnyvale, CA | 12h | ✅ Sponsor | [ ](https://jobs.smartrecruiters.com/Intuitive/744000167742699?utm_source=zapply) | | **Planet** | Intern, Geometric Software Engineer | San Francisco, CA | 13h | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/planetlabs/jobs/8458485?utm_source=zapply) | | **Planet** | Intern, Radiometry Software Engineering - Calibration & Validation | San Francisco, CA | 13h | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/planetlabs/jobs/8496900?utm_source=zapply) | | **Lockheed Martin** | Software Engineer Associate- Early Career | Owego, NY | 15h | | [ ](https://lockheedmartin.eightfold.ai/careers/job/996478597866?utm_source=zapply) | | **Apple** | Product Manag"
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "| 1d | | [ ](https://nwis.wd12.myworkdayjobs.com/NW/job/AL600-600-Boulevard-South-Huntsville-AL/Software-Developer-Intern-Coop_JR102348?utm_source=zapply) | | **Adobe** | 2027 Intern – Product Designer | San Francisco | 1d | | [ ](https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Francisco/XMLNAME-2027-Intern---Experience-Design_R173804?utm_source=zapply) | | **State Street** | Software Engineering Intern - Full-time Internship (Jan - June 2027) | Quincy, Massachusetts | 1d | ✅ Sponsor | [ ](https://statestreet.wd1.myworkdayjobs.com/Global/job/Quincy-Massachusetts/Software-Engineering-Intern---Full-time-Internship--Jan---June-2027-_R-801238?utm_source=zapply) | | **Home Depot** | User Experience Designer | GLOBAL CUSTOM COMMERCE/BLINDS | 1d | | [ ](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/GLOBAL-CUSTOM-COMMERCEBLINDS-OFFICE-HOUSTON---2140/User-Experience-Designer_Req201353?utm_source=zapply) | | **HPE** | AIOps Product Manager Graduate | Sunnyvale, California, United..."
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "| 1d | | [ ](https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/AIOps-Product-Manager-Graduate_1214043?utm_source=zapply) | | **Medtronic** | Software Development Engineer I in Test (SDET)- Onsite | Fridley, Minnesota, United..."
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "| 1d | ✅ Sponsor | [ ](https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers/job/Fridley-Minnesota-United-States-of-America/Software-Development-Engineer-I-in-Test--SDET---Onsite_R83967-2?utm_source=zapply) | | **Handshake** | Software Engineer Intern | San Francisco, CA | 1d | | [ ](https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774?utm_source=zapply) | | **Amperesand** | Reliability Engineering Internship Spring 2027 | Reno, Nevada, United States | 1d | ✅ Sponsor | [ ](https://job-boards.greenhouse.io/amperesand/jobs/4557421009?utm_source=zapply) | | **Vertiv** | Product Manager Modular Data Centers and Equipment (Remote) | Delaware, OH, United States | 1d | | [ ](https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20285979?utm_source=zapply) | | **Vertiv** | Product Manager Data Center Infrastructure North America (Remote) | Columbus, OH, United States | 1d | | [ ](https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20293025?utm_source=zapply) | | **General Atomics** | Intern - Software Engineer | Charlottesville, Virginia | 1d | | [ ](https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partn"
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "| 1d | | [ ](https://boards.greenhouse.io/andurilindustries/jobs/5275839007?gh_jid=5275839007&utm_source=zapply) | | **Lyft** | Product Manager, Rider App | San Francisco, CA | 1d | | [ ](https://app.careerpuck.com/job-board/lyft/job/8982324002?gh_jid=8982324002&utm_source=zapply) | | **Lockheed Martin** | Software Engineer (Cyber) - Intern | Hanover, MD | 1d | | [ ](https://lockheedmartin.eightfold.ai/careers/job/996478571656?utm_source=zapply) | | **Hudl** | User Experience Design Manager | Lexington, KY, United States | 1d | | [ ](https://job-boards.greenhouse.io/hudl/jobs/8223848?utm_source=zapply) | | **Apple** | Product Manager, Conversational AI (Voice) – AppleCare Digital | Austin | 1d | ✅ Sponsor | [ ](https://jobs.apple.com/en-us/details/200697703/product-manager-conversational-ai-voice-applecare-digital?utm_source=zapply) | | **Anduril** | 2027 New Grad Product Manager | Costa Mesa, California, United..."
+      - text: readme · readme.chunk.14
+    - strong: Flow Policy Optimization with Steerable Editing
+    - generic: item-93fbf28ff9d7f9
+    - paragraph: 发布：2026-12-17T18:29:03Z ｜ 更新：2026-12-17T18:29:03Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29330v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: We first examine the exact solution of ( 5 ) in one dimension and then ask whether SFEdit improves flow policies through online interaction, which of its components account for the gains, how it fares in the full offline-to-online pipeline, and whether the gains carry over to fine-grained real-robot manipulation. Throughout, SFEdit uses iQAM; SFEdit(QAM) keeps the original adjoint discretization with the same envelope target and transport; and iQAM changes only the discretization of QAM.
+      - text: fulltext_html · 5 Experiments / paragraph 55
+    - blockquote:
+      - text: "Figure 2: The flow should favor actions that the edit can improve (exact solution of ( 5 ) in one dimension). Left: the envelope U κ / β U_{\\kappa}/\\beta lies above the critic by the correction gain (shaded); arrows show two edits, from a flow sample (open circle) to the edited action (filled dot). Middle: compared with the critic tilt μ Q \\mu_{Q} , the envelope tilt μ + \\mu^{+} puts more mass near the narrow peak. Right: expected value of the executed action, without and with the edit."
+      - text: fulltext_html · 5 Experiments / paragraph 56
+    - blockquote:
+      - text: Figure 2 solves ( 5 ) exactly for a critic with a broad mode and a narrow, higher peak. The critic tilt favors the broad mode, whereas the envelope tilt moves mass toward actions from which the edit reaches the peak. With the edit, the envelope tilt reaches a higher executed value than the critic tilt; without the edit, it falls below the critic tilt (Appendix B.3 ).
+      - text: fulltext_html · 5 Experiments / paragraph 57
+    - blockquote:
+      - text: We study the online phase of offline-to-online RL from a start shared by all methods. In simulation, every method is initialized from the same per-task checkpoint of offline QAM, keeps the offline dataset in its replay buffer, and trains for 500k environment steps with one update per step. The start is shared so that methods differ only in what they gain through interaction, and weak (at most 10% success; Appendix D.2 ) so that every task has headroom.
+      - text: fulltext_html · 5.1 Experimental setup / paragraph 58
+    - blockquote:
+      - text: "We evaluate 50 tasks, five in each of ten OGBench domains spanning maze navigation, sequential manipulation, and combinatorial rearrangement ( Park et al., 2025a ) : antmaze (large, giant), humanoidmaze (medium, large), cube (double, triple, quadruple), puzzle ( 3 × 3 3{\\times}3 , 4 × 4 4{\\times}4 ), and scene. We run five seeds per task and report aggregate success over the 50 tasks. All tilt-based methods, including QAM and QAM-E, share the inverse temperature β = 3 \\beta=3 (Appendix D.3 ). SFEdit uses κ = 0.02 \\kappa=0.02 in nine domains and 0.2 0.2 in antmaze-giant, and Appendix D specifies checkpoint selection, evaluation, and aggregation."
+      - text: fulltext_html · 5.1 Experimental setup / paragraph 59
+    - strong: Imitative Autonomous Play for Robotic World Model Data Collection
+    - generic: item-9c32375d68e39e
+    - paragraph: 发布：2026-12-17T17:55:10Z ｜ 更新：2026-12-17T17:55:10Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29261v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: "Although our data collection framework can be applied to train various types of action-conditioned world models, we use a standardized model architecture to keep our experimental results consistent. The model is a latent diffusion model consisting of two DC-AE [ 8 ] autoencoders (one for the top camera, one for the wrist cameras) and a DiT [ 43 ] predictor. The DC-AEs are used to encode all the RGB images into a compact latent space in order to make the prediction efficient – they are frozen during predictor training. In the predictor, latent features (shape: 7 × 7 × 32 7\\times 7\\times 32 ) from all of the images in the context are separated spatially into tokens and concatenated with embeddings of the proprioceptive inputs. The model also takes in a set of noisy future-state tokens. A learnable positional embedding as well as a learnable per-view-and-timestep embedding are added to all of the state tokens. The tokens are passed through a transformer with block-causal-by-timestep attention to output v-prediction targets [ 45 ] for the future image latents and proprioceptive state. The transformer is conditioned on the action and noise level through AdaLN-zero [ 43 ] . An illustration of the architecture is shown in Fig. 2 , and additional details are provided in the supplementary. We emphasize that this is a standard model architecture and its design is not the focus of our work."
+      - text: fulltext_html · Model Architecture. / paragraph 15
+    - blockquote:
+      - text: World models can be used to select actions through predictive planning, in which an action is optimized with respect to a cost function defined on the predicted states resulting from each action. In our experiments, we evaluate planning utility on goal-reaching tasks through simple best-of-N search [ 30 ] , in which we search for the optimal cost over a set of candidate actions sampled from a diffusion policy [ 9 ] using mean-squared-error in the DC-AE latent space (averaged over views) as the cost.
+      - text: fulltext_html · Predictive Planning. / paragraph 16
+    - blockquote:
+      - text: We now describe our proposed pipeline for acquiring data to train an action-conditioned world model. The first step in the pipeline is to collect a small amount of play data in the environment through human teleoperation. This human play data will serve as the reference dataset for behavior cloning in order to produce an autonomous play policy.
+      - text: fulltext_html · 3.2 Human-Teleoperated Play Data Collection / paragraph 17
+    - blockquote:
+      - text: "We acknowledge that it is difficult to define precisely what “play data” entails. However, we find that humans generally have a similar intuitive understanding of how to collect it. In our experiments, we collect data across multiple human teleoperators given a simple list of instructions:"
+      - text: fulltext_html · 3.2 Human-Teleoperated Play Data Collection / paragraph 18
+    - blockquote:
+      - text: "Goal: gather data to learn a model of how physics works."
+      - text: fulltext_html · 3.2 Human-Teleoperated Play Data Collection / paragraph 19
+    - strong: NVIDIA Open Models Invite Researchers to Break Ground Across Fields
+    - generic: item-9f6045fb3421f0
+    - paragraph: 发布：2026-12-07T22:09:17Z ｜ 更新：2026-12-07T22:09:17Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/neurips-open-models-research/
+    - blockquote:
+      - text: Researchers are best equipped to solve the problems that have long stumped their fields.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: At NeurIPS, one of the world’s top machine learning conferences, NVIDIA is equipping researchers with open models they can own and adapt to tackle those challenges.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: The conference takes place through Saturday, Dec.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: 12, in Sydney, with satellite events in Atlanta [&#8230;]
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: NVIDIA Open Models Invite Researchers to Break Ground Across Fields
+      - text: title · title
+    - strong: Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring
+    - generic: item-b42675343df73f
+    - paragraph: 发布：2026-12-17T18:59:57Z ｜ 更新：2026-12-17T18:59:57Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 仅摘要
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29444v1
+    - blockquote:
+      - text: Video world models require many expensive neural evaluations along their sampling trajectories.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: "We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces."
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable.
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring
+      - text: title · title
+    - strong: "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies"
+    - generic: item-b8f32176503a88
+    - paragraph: 发布：2026-12-17T18:44:06Z ｜ 更新：2026-12-17T18:44:06Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 仅摘要
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29367v1
+    - blockquote:
+      - text: World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data.
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies"
+      - text: title · title
+    - strong: multica-ai/multica
+    - generic: item-c84807fe29dd7e
+    - paragraph: 发布：2026-01-13T17:59:46Z ｜ 更新：2026-12-18T07:46:14Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub Robotics":
+        - /url: https://github.com/multica-ai/multica
+    - blockquote:
+      - text: "**The team workspace for your coding agents.** Multica connects Antigravity, Claude Code, Codex, and the other coding agents your team already uses to one shared board."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: An agent gets assigned an issue, picks it up on its own, works on a runtime you control, comments as it goes, and hands the result back for review.
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: The intent, the run, the decisions, and the diff stay connected to the same issue — so nobody reconstructs context, and nothing ships without a human saying so.
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "### When to use Multica Multica fits when: - **Several people share the same agents** and need to control who can run each one, see what each is working on, and review what it delivers."
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: See [Share an agent pool across a team](https://multica.ai/docs/team-agent-pool).
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "- **Your team mixes agent CLIs** — Antigravity for some, Claude Code, Codex, or Cursor for others — and wants one board for all of them instead of one app per vendor."
+      - text: readme · readme.chunk.14
+    - strong: MingC715/FSAIL
+    - generic: item-cc6bd73f196f19
+    - paragraph: 发布：2024-11-04T01:38:40Z ｜ 更新：2026-12-18T07:22:33Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub VLA":
+        - /url: https://github.com/MingC715/FSAIL
+    - blockquote:
+      - text: "# Few-Shot Vision-Language Action-Incremental Learning (FSAIL) Mingchen Song 1,2,3 , Xiang Deng 1,5 , Guoqiang Zhong 3 , Qi Lv 1 , Jia Wan 1 , Yinchuan Li 4 , Dongmei Jiang 2 , Weili Guan 1,5 1 Harbin Institute of Technology (Shenzhen) &nbsp; 2 Peng Cheng Laboratory 3 Ocean University of China &nbsp; 4 Noah’s Ark Lab, Huawei Technologies Co., Ltd."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: The policy averages the refined prompt tokens and adds the resulting vector to each visual token before predicting actions (Eqs.
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: 2–6).
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: The **Continuous Evolution Strategy (CES)** uses cosine similarities between refined prompt representations to weight earlier task heads.
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: The [CES update](topic/ces.py) combines their weighted mean with the new task head and the base head (Eqs.
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: 8–10).
+      - text: readme · readme.chunk.14
+    - strong: adongwanai/Awesome-Awesome-LLMs
+    - generic: item-cdd01745e21beb
+    - paragraph: 发布：2025-11-07T06:43:10Z ｜ 更新：2026-12-18T07:42:25Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub VLA":
+        - /url: https://github.com/adongwanai/Awesome-Awesome-LLMs
+    - blockquote:
+      - text: "# 🌟 Awesome-Awesome-LLMs 🌟 ### *The Ultimate Meta-Collection for LLM Research Navigation* [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![GitHub stars](https://img.shields.io/github/stars/adongwanai/Awesome-Awesome-LLMs?style=social)](https://github.com/adongwanai/Awesome-Awesome-LLMs) [![GitHub forks](https://img.shields.io/github/forks/adongwanai/Awesome-Awesome-LLMs?style=social)](https://github.com/adongwanai/Awesome-Awesome-LLMs/fork) [![GitHub watchers](https://img.shields.io/github/watchers/adongwanai/Awesome-Awesome-LLMs?style=social)](https://github.com/adongwanai/Awesome-Awesome-LLMs) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com) [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) [![Last Commit](https://img.shields.io/github/last-commit/adongwanai/Awesome-Awesome-LLMs)](https://github.com/adongwanai/Awesome-Awesome-LLMs/commits/main) [English](#) | [简体中文](#) | [日本語](#) | [한국어](#) --- ## 🎯 Vision & Mission > **\"Navigate the Ocean of LLM Research with a Lighthouse, Not a Compass\"** In the rapidly evolving landscape"
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "**Build Agents**: Dive into [Agent Frameworks](#agent-frameworks) and [RAG](#llm--rag) 4."
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "**Security First**: Don't miss [LLM Security](#llm-security--robustness) ### For Students 🎓 1."
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: "**Begin with Fundamentals**: Start from [Deep Learning & Machine Learning](#deep-learning--machine-learning) 2."
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "**Follow Courses**: Check [LLM Courses & Books](#llm-courses--books) 3."
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "**Practice**: Explore [Code LLM](#code-llm) for hands-on projects 4."
+      - text: readme · readme.chunk.14
+    - strong: tiann/iDroid
+    - generic: item-d3bfc5df08ddf9
+    - paragraph: 发布：2026-12-09T12:52:57Z ｜ 更新：2026-12-18T07:46:40Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub Robotics":
+        - /url: https://github.com/tiann/iDroid
+    - blockquote:
+      - text: iDroid Run unmodified iOS natively on Android, inside an ordinary app.
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: Switching away keeps iOS running in the background; force-stopping or uninstalling the app shuts it down cleanly.
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "- **Native speed.** iOS code runs directly on your phone's CPU with no instruction translation."
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: After initial setup, iOS boots to the Home Screen in under a minute.
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: "- **Hardware-accelerated graphics (up to 120 FPS).** Metal runs on your phone's GPU via Vulkan at up to your screen's refresh rate."
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: Devices without a supported GPU are not supported; CPU rendering can be chosen there, and is slow.
+      - text: readme · readme.chunk.14
+    - strong: "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning"
+    - generic: item-d95d32d4e1abb4
+    - paragraph: 发布：2026-12-17T18:59:45Z ｜ 更新：2026-12-17T18:59:45Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29441v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: "We comprehensively evaluate MEO-WM in the following experiments: (1) one-step action prediction on DROID validation set to quantitatively assess planning accuracy under controlled conditions; (2) simulated robotic manipulation to evaluate task success across hundreds of randomly generated scenes; and (3) real-world robotic manipulation to assess practical planning performance. For each planning step, all evaluated models use 10 CEM iterations with 300 sampled candidate actions per iteration. Across all experiments, we use only the current frame from each camera as context and a planning horizon of one action, following ( Assran et al., 2025 ) . We empirically found that additional context frames provide no noticeable performance improvement while substantially increasing planning computation."
+      - text: fulltext_html · 4 Experiments / paragraph 23
+    - blockquote:
+      - text: To ensure fair comparisons, all compared predictor models are trained on the same training split of DROID dataset ( Khazatsky et al., 2024 ) and use the same frozen V-JEPA-2.1 ViT-L ( Mur-Labadia et al., 2026 ) encoder, allowing us to isolate the effects of predictor architecture. We only use the encoder’s final layer output as visual representation tokens. We train each predictor model for 300 epochs, evaluate validation loss every 50 epochs and select the checkpoint with the lowest validation loss. Full implementation and training details are provided in Appendix A .
+      - text: fulltext_html · 4.1 Model implementation and training / paragraph 24
+    - blockquote:
+      - text: "Figure 3: Results of the one-step action prediction experiment on trajectories from the DROID validation split ( Khazatsky et al., 2024 ) . We evaluate MEO-WM against 1-view V-JEPA-AC ( Assran et al., 2025 ) baselines, multi-view baselines ( Nilavadi et al., 2026 ; Zholus et al., 2026 ) , efficiency baselines ( Li et al., 2023 ) , and ablations. Each model predicts the action given the start and target frames exactly one action apart. We measure L1 error on position, rotation and gripper states of the action, and plot them against each model’s compute on a single predictor forward pass. MEO-WM (gold star) achieves the best performance–efficiency trade-off, measured by the product of error and FLOPs, across all three action components except for one ablation in rotation prediction. The green and red regions indicate more and less favorable trade-offs relative to MEO-WM, respectively."
+      - text: fulltext_html · 4.1 Model implementation and training / paragraph 25
+    - blockquote:
+      - text: To quantitatively evaluate each zero-shot planning model’s ability to generate accurate robotic actions, we randomly sample 100 trajectories from the validation split of DROID dataset ( Khazatsky et al., 2024 ) , and select a pair of timesteps separated by 0.25s (the standard time interval for one action step in DROID ( Khazatsky et al., 2024 ) dataset). We use the camera views from the first timestep as the current observation and the views from the second timestep as the target, and use zero-shot planning models to plan for 1 step. We compute the mean L1 error between the planned action and the ground-truth action derived from robot state annotations, separately for position, rotation, and gripper state. We plot these errors against the computation of a single predictor forward pass in FLOPs. Full experiment procedure is available in Appendix D.1.1 .
+      - text: fulltext_html · 4.2 One-step action prediction / paragraph 26
+    - blockquote:
+      - text: We comprehensively compare our approach, MEO-WM, against single-view V-JEPA-AC baselines ( Assran et al., 2025 ) using each of the 3 views, multi-view V-JEPA-based baselines adapted from Duet-DINO ( Nilavadi et al., 2026 ) (2-view) and RoboJEPA ( Zholus et al., 2026 ) (3-view), efficiency baselines that improve the efficiency of three-view models through alternative methods (Q-Former ( Li et al., 2023 ) , random or activation-based token dropping, layer reduction), and architectural ablations of MEO-WM (no skip connections, more query tokens). Detailed descriptions of baselines and ablations are available in Appendix D.1.2 . We show the results in Figure 3 . MEO-WM achieves the best overall performance-efficiency tradeoff, as it has the lowest product of error and FLOPs (a common form of metric in accuracy-compute tradeoff studies ( Brigato et al., 2026 ; He et al., 2018 ) ) across 3 charts with the exception of one ablation in the rotation chart. Full numerical results and additional wall clock time analysis is available in Appendix D.1.3 .
+      - text: fulltext_html · 4.2 One-step action prediction / paragraph 27
+    - strong: "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models"
+    - generic: item-e935fcb703b4e2
+    - paragraph: 发布：2026-12-17T17:57:48Z ｜ 更新：2026-12-17T17:57:48Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: arXiv 官方 HTML 全文
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29267v1
+    - blockquote:
+      - text: "Content selection saved. Describe the issue below:"
+      - text: fulltext_html · Main text / paragraph 1
+    - blockquote:
+      - text: MA-BPTT learns no separate model of the team; its team model, Eq. 2 below, is assembled from copies of one differentiable model of a single agent [ 15 , 29 ] ,
+      - text: "fulltext_html · III-B Forward pass: the team imagined with a model of one agent / paragraph 20"
+    - blockquote:
+      - text: "𝒔 ^ i , k + 1 = f ω ( 𝒔 ^ i , k , a i , k , ξ i , 𝒢 i , k ) , \\hat{\\bm{s}}_{i,k+1}=f_{\\omega}\\big(\\hat{\\bm{s}}_{i,k},\\,a_{i,k},\\,\\xi_{i},\\,\\mathcal{G}_{i,k}\\big), | (1)"
+      - text: "fulltext_html · III-B Forward pass: the team imagined with a model of one agent / paragraph 21"
+    - blockquote:
+      - text: "which predicts the agent’s state at the next control step k + 1 k+1 (pose and velocity of its rigid bodies) from its current state 𝒔 ^ i , k \\hat{\\bm{s}}_{i,k} , the controller’s joint targets a i , k a_{i,k} , and its physical parameters ξ i \\xi_{i} . It sees the other agents only through the contact geometry 𝒢 i \\mathcal{G}_{i} , the bodies of the other agents and obstacles near Agent i i (not its own), placed by their predicted states, which a contact branch of f ω f_{\\omega} reads where bodies touch to predict the effect of contact ( Eq. 8 in App. G ); tasks trained without contact omit both. 𝒢 i \\mathcal{G}_{i} is not what the agent senses: the policy acts on its observation o i o_{i} , and the controller on its input x i x_{i} , the agent’s proprioception and rays to nearby bodies ( App. A ). f ω f_{\\omega} is pretrained once, before any task, on logged simulator transitions of the controller κ ϕ \\kappa_{\\phi} , in multi-step autoregressive windows so that it stays accurate on its own predictions ( App. A ). Training the policies never changes κ ϕ \\kappa_{\\phi} , and changes f ω f_{\\omega} only where a task refits part of it ( Sec. III-E )."
+      - text: "fulltext_html · III-B Forward pass: the team imagined with a model of one agent / paragraph 22"
+    - blockquote:
+      - text: "The world model of the team is F ω F_{\\omega} , which consists of N N copies of Eq. 1 that share ω \\omega and interact only through quantities computed from the predicted team state S ^ = ( 𝒔 ^ 1 , … , 𝒔 ^ N ) \\hat{S}=(\\hat{\\bm{s}}_{1},\\dots,\\hat{\\bm{s}}_{N}) : each agent’s observation o i o_{i} , controller input x i x_{i} , and contact geometry 𝒢 i \\mathcal{G}_{i} . The world model of the team is thus a differentiable map"
+      - text: "fulltext_html · III-B Forward pass: the team imagined with a model of one agent / paragraph 23"
+    - blockquote:
+      - text: "S ^ t + 1 \\displaystyle\\hat{S}_{t+1} | = F ω ( S ^ t , U t ) \\displaystyle=F_{\\omega}(\\hat{S}_{t},U_{t}) | (2)"
+      - text: "fulltext_html · III-B Forward pass: the team imagined with a model of one agent / paragraph 24"
+    - strong: Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research
+    - generic: item-f18ce3ba4ebb04
+    - paragraph: 发布：2026-12-01T10:00:26Z ｜ 更新：2026-12-01T10:00:26Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/healthcare-leaders-patients-better-treatments-speed-research/
+    - blockquote:
+      - text: NVIDIA and U.S.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: life sciences leaders are using AI to advance biomedical research, develop potential treatments and bring specialized care closer to patients.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: Being showcased at GTC Washington, D.C., the projects connect biological data, scientific reasoning and laboratory experiments, and extend physical AI into medical robotics.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: Bringing Specialized Stroke Care Closer to Patients For someone [&#8230;]
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: Patients Move Closer to Better Treatments as NVIDIA and Healthcare Leaders Speed Research
+      - text: title · title
+    - strong: From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies
+    - generic: item-f1ef71d6812090
+    - paragraph: 发布：2026-12-01T10:00:08Z ｜ 更新：2026-12-01T10:00:08Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "NVIDIA Robotics 官方博客":
+        - /url: https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/
+    - blockquote:
+      - text: Robots are expanding what American workers can accomplish, with advancements in physical AI — and a focus on safety engineered into every layer — helping these machines take on demanding work and offload dangerous tasks.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: For developers building robots, NVIDIA Halos is the only full-stack safety platform for physical AI, combining the NVIDIA IGX Thor [&#8230;]
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies
+      - text: title · title
+    - strong: Benchmarking Embodied Fluid Intelligence
+    - generic: item-fc5a9ed98f80a4
+    - paragraph: 发布：2026-12-17T18:51:00Z ｜ 更新：2026-12-17T18:51:00Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 仅摘要
+    - paragraph:
+      - link "arXiv":
+        - /url: http://arxiv.org/abs/2612.29393v1
+    - blockquote:
+      - text: We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments.
+      - text: description · description.sentence.1
+    - blockquote:
+      - text: We present Flint, a benchmark of 283 physical puzzles staged in immersive environments.
+      - text: description · description.sentence.2
+    - blockquote:
+      - text: The agent perceives each environment from first-person perspective, using vision, with no privileged information.
+      - text: description · description.sentence.3
+    - blockquote:
+      - text: The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms.
+      - text: description · description.sentence.4
+    - blockquote:
+      - text: Benchmarking Embodied Fluid Intelligence
+      - text: title · title
+    - strong: ROCm/FastFlowLM
+    - generic: item-fd50a0fe25c24a
+    - paragraph: 发布：2025-06-16T21:19:45Z ｜ 更新：2026-12-18T07:44:29Z ｜ 采集：2026-12-18T07:48:46Z
+    - paragraph:
+      - strong: 来源核验：
+      - text: 未进入本期候选，不执行二次核验。
+    - paragraph:
+      - strong: 论文证据层级：
+      - text: 未记录全文层级
+    - paragraph:
+      - link "GitHub VLA":
+        - /url: https://github.com/ROCm/FastFlowLM
+    - blockquote:
+      - text: "## ⚡ FastFlowLM (FLM) — Unlock Ryzen™ AI **Chat, see, listen, and search with local AI — on the silicon already inside your Ryzen™ AI PC.** FastFlowLM runs LLMs with **Vision**, **Audio**, **Embedding**, and **MoE** support on AMD Ryzen™ AI, on both the **NPU** and the **iGPU** for full SoC support."
+      - text: readme · readme.chunk.1
+    - blockquote:
+      - text: "- 📊 **GPU models and performance.** hip-ep is the GPU (iGPU) side of FLM."
+      - text: readme · readme.chunk.10
+    - blockquote:
+      - text: "Check supported GPU models and measured speeds in [`hip-ep-benchmarks`](https://rocm.github.io/hip-ep/docs/benchmarks/)."
+      - text: readme · readme.chunk.11
+    - blockquote:
+      - text: Your Ryzen™ AI silicon is ready to work.
+      - text: readme · readme.chunk.12
+    - blockquote:
+      - text: FastFlowLM puts all of it to use.
+      - text: readme · readme.chunk.13
+    - blockquote:
+      - text: "> FastFlowLM (FLM) supports all Ryzen™ AI Series chips with XDNA2 NPUs (Strix, Strix Halo, Kraken, and Gorgon Point)."
+      - text: readme · readme.chunk.14
+  - heading "版本历史" [level=2]
+  - table:
+    - rowgroup:
+      - row "版本 操作 执行人 备注 状态 摘要":
+        - columnheader "版本"
+        - columnheader "操作"
+        - columnheader "执行人"
+        - columnheader "备注"
+        - columnheader "状态"
+        - columnheader "摘要"
+    - rowgroup:
+      - row "V2 recompose system 三段式版式重排 APPROVED edded9cbfaa7":
+        - cell "V2"
+        - cell "recompose"
+        - cell "system"
+        - cell "三段式版式重排"
+        - cell "APPROVED":
+          - generic: APPROVED
+        - cell "edded9cbfaa7"
+      - row "V1 generate system APPROVED 17a2d8ca5d4b":
+        - cell "V1"
+        - cell "generate"
+        - cell "system"
+        - cell
+        - cell "APPROVED":
+          - generic: APPROVED
+        - cell "17a2d8ca5d4b"

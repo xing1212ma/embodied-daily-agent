@@ -1,0 +1,13 @@
+﻿{
+  "item_id": "item-3353336e9e01f2",
+  "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+  "source_format": "pdf",
+  "status": "ok",
+  "page_count": 23,
+  "characters": 67946,
+  "section_count": 128,
+  "issues": [],
+  "response_sha256": "0fc5124b13660d20b749bf24d28e635ed6ff508ccffbc7c437c15b584d203886",
+  "source_url": "https://arxiv.org/pdf/2612.29342v1",
+  "model_calls": 0
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "article_version": 2,
+    "config_hash": "3afa1aaad3bf1de4bb7da45f89400c79c077a115c45dee08388a86cdadab806e",
+    "content_state": "APPROVED",
+    "error_message": "三段式全文日报 V2 已批准并导出",
+    "finished_at": "2026-12-18T07:48:56Z",
+    "lease_owner": null,
+    "lease_until": null,
+    "mode": "live",
+    "run_date": "2026-12-18",
+    "run_id": "run-84db24dd3020bd07",
+    "scheduled": false,
+    "started_at": "2026-12-18T07:48:38Z",
+    "stats": {
+      "analyze": {
+        "analyses": 8,
+        "elapsed_ms": 203,
+        "fallback_analyses": 8,
+        "model_analyses": 0,
+        "model_diagnostics": [],
+        "usable_analyses": 8
+      },
+      "article_version": 2,
+      "collect": {
+        "elapsed_ms": 8000,
+        "failed_source_codes": {},
+        "failed_sources": [],
+        "records_collected": 28,
+        "sources": 4,
+        "successful_sources": 4
+      },
+      "compose": {
+        "article_version": 1,
+        "blocking_issues": 0,
+        "elapsed_ms": 62,
+        "gate_model_used": false,
+        "gate_passed": true,
+        "sections": [
+          "本期速览",
+          "论文前沿"
+        ],
+        "template_version": "v1",
+        "warnings": 0
+      },
+      "content_state": "APPROVED",
+      "curate": {
+        "deduped_items": 28,
+        "elapsed_ms": 141,
+        "invalid_items": 0,
+        "merged_items": 0,
+        "model_curation": {
+          "accepted": 0,
+          "item_count": 28,
+          "used": false
+        },
+        "normalized_items": 28,
+        "selected_items": 8
+      },
+      "fulltext": {
+        "abstract_only": 0,
+        "deep_papers_requested": 8,
+        "elapsed_ms": 5250,
+        "html_ok": 8,
+        "model_calls_for_pdf_extraction": 0,
+        "pdf_ok": 0
+      },
+      "total_elapsed_ms": 17375,
+      "verify": {
+        "checked_items": 8,
+        "elapsed_ms": 3405,
+        "partial_items": 0,
+        "rejected_items": 0,
+        "remaining_selected": 8,
+        "simulated_items": 0,
+        "verified_items": 8
+      }
+    },
+    "status": "CONTENT_READY",
+    "trigger_key": "84db24dd3020bd07bac678808cb0f449f75b697cf4d3a0242e6c7fdeafdda9c6"
+  }
+]

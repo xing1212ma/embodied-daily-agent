@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>审核 V$version｜具身智能日报</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-csrf="$csrf_token" data-run="$run_id" data-version="$version">
+  <header class="topbar">
+    <a href="/">具身智能日报 · 审核台</a>
+    <nav><a href="/">返回任务</a><a href="#gate">质量门禁</a><a href="#sources">来源证据</a></nav>
+  </header>
+  <main class="page review-page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">$mode_label · $run_date</div>
+        <h1>审核草稿 V$version</h1>
+        <p class="muted"><span class="mono">$run_id</span> ｜ 任务 $run_status ｜ 当前 $state_badge</p>
+      </div>
+      <div class="toolbar">
+        <button class="button secondary" id="export-button" type="button">导出已批准版</button>
+      </div>
+    </div>
+
+    <div class="review-workspace">
+      <section class="card editor-card">
+        <h2>编辑稿件</h2>
+        <p class="muted">保存会创建新版本并重新执行自动门禁，不会覆盖旧稿。批准只针对当前最新版本。</p>
+        <div class="field">
+          <label for="article-title">标题</label>
+          <input id="article-title" value="$article_title" maxlength="300">
+        </div>
+        <div class="field">
+          <label for="article-markdown">Markdown 正文</label>
+          <textarea id="article-markdown" spellcheck="false">$article_markdown</textarea>
+        </div>
+        <div class="grid field-grid">
+          <div class="field">
+            <label for="actor">审核人</label>
+            <input id="actor" value="主审核人" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="note">修改 / 审核备注</label>
+            <input id="note" maxlength="500" placeholder="说明修改或审核依据">
+          </div>
+        </div>
+        <label class="muted"><input type="checkbox" id="ack-warnings"> 我已阅读并确认所有自动审核警告</label>
+        <div class="toolbar mt-16">
+          <button class="button" id="save-button" type="button">保存为新版本并检查</button>
+          <button class="button secondary" id="approve-button" type="button">批准当前版本</button>
+          <button class="button danger" id="reject-button" type="button">驳回</button>
+        </div>
+      </section>
+
+      <section class="card preview-card">
+        <div class="preview-head">
+          <div>
+            <h2>渲染预览</h2>
+            <p class="muted">这里显示审核人最终看到的真实排版；修改左侧 Markdown 后自动更新。</p>
+          </div>
+          <span id="preview-status" class="badge">实时渲染</span>
+        </div>
+        <div class="preview-frame">
+          <article id="article-preview" class="article-body rendered-preview">$preview_html</article>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid two mt-20">
+      <section class="card" id="gate">
+          <h2>自动质量门禁</h2>
+          <p class="muted">确定性检查不可由模型覆盖；点击“保存”后显示最新版本的问题。</p>
+          $issue_html
+      </section>
+      <aside class="grid">
+        <section class="card">
+          <h2>运行摘要</h2>
+          <p>来源尝试：<strong>$source_attempts</strong></p>
+          <p>审计事件：<strong>$events</strong></p>
+          <p class="muted">可在任务 JSON 接口或命令行查看完整阶段与错误摘要。</p>
+        </section>
+        <section class="card" id="sources">
+          <h2>来源与证据</h2>
+          $sources_html
+        </section>
+      </aside>
+    </div>
+
+    <section class="card mt-20">
+      <h2>版本历史</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>版本</th><th>操作</th><th>执行人</th><th>备注</th><th>状态</th><th>摘要</th></tr></thead>
+          <tbody>$versions_html</tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/review.js"></script>
+</body>
+</html>

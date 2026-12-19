@@ -1,0 +1,14 @@
+Processing e:\笔试
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: embodied-daily
+  Building wheel for embodied-daily (pyproject.toml): started
+  Building wheel for embodied-daily (pyproject.toml): finished with status 'done'
+  Created wheel for embodied-daily: filename=embodied_daily-0.1.0-py3-none-any.whl size=119239 sha256=e668cdfcbb2f5b8b412121793064179af17906e49b059fa709b1502e7d526927
+  Stored in directory: E:\笔试\artifacts\pip-ephem-wheel-cache-67j8qf5u\wheels\9f\d5\6e\a491eeace1bddfa5ecbc735208a96f0aad49c10a8263460ee4
+Successfully built embodied-daily
+
+[notice] A new release of pip is available: 25.1.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+exit=0
