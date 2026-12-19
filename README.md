@@ -10,8 +10,6 @@
 
 ## 推送效果
 
-以下截图来自真实运行结果，姓名、邮箱地址和个人头像已做强脱敏处理。
-
 ### 邮箱推送
 
 ![邮箱日报推送效果（已脱敏）](docs/assets/email-push.png)
@@ -150,7 +148,7 @@ embodied-daily-agent/
 ## 日报示例
 
 完整示例见：
-- [审核页渲染预览](artifacts/live/review-preview.png)
+- [审核页渲染预览](docs\assets\image.png)
 - [示例日报 Markdown 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.md)
 - [示例日报 HTML 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.html)
 
