@@ -1,0 +1,189 @@
+{
+  "project": {
+    "name": "具身智能日报",
+    "default_author": "具身智能日报编辑部",
+    "audience": "机器人研究者、算法工程师、产品经理与产业观察者",
+    "timezone": "Asia/Shanghai"
+  },
+  "run": {
+    "mode": "live",
+    "time_window_hours": 72,
+    "max_items": 8,
+    "max_per_category": 3,
+    "max_papers": 3
+  },
+  "topics": [
+    {
+      "name": "视觉—语言—动作模型",
+      "category": "VLA",
+      "keywords": ["vision-language-action", "vision language action", "VLA"],
+      "weight": 1.15
+    },
+    {
+      "name": "世界模型与仿真",
+      "category": "世界模型",
+      "keywords": ["world model", "world-action model", "action prediction"],
+      "weight": 1.05
+    },
+    {
+      "name": "机器人基础模型",
+      "category": "机器人基础模型",
+      "keywords": ["robot foundation model", "generalist policy", "robot learning", "embodied AI"],
+      "weight": 1.0
+    },
+    {
+      "name": "人形机器人",
+      "category": "人形机器人",
+      "keywords": ["humanoid", "whole-body control", "bipedal"],
+      "weight": 1.1
+    },
+    {
+      "name": "灵巧手与触觉",
+      "category": "灵巧手",
+      "keywords": ["dexterous", "multi-finger", "tactile", "in-hand"],
+      "weight": 1.1
+    },
+    {
+      "name": "机器人操作与系统",
+      "category": "机器人操作",
+      "keywords": ["robotic manipulation", "robot manipulation", "manipulation", "dual-arm"],
+      "weight": 0.95
+    },
+    {
+      "name": "评测基准与数据集",
+      "category": "评测基准",
+      "keywords": ["benchmark", "evaluation", "dataset"],
+      "weight": 0.9
+    },
+    {
+      "name": "开源生态",
+      "category": "开源生态",
+      "keywords": ["open-source", "framework", "toolkit", "simulation"],
+      "weight": 0.8
+    },
+    {
+      "name": "产业动态",
+      "category": "产业动态",
+      "keywords": ["announces", "releases", "production", "product", "deployment", "robotics"],
+      "weight": 0.8
+    }
+  ],
+  "scoring": {
+    "weights": {
+      "relevance": 0.4,
+      "technical": 0.25,
+      "completeness": 0.15,
+      "recency": 0.15,
+      "reliability": 0.05
+    },
+    "minimum_score": 0.42,
+    "near_duplicate_ratio": 0.9,
+    "deep_count": 2
+  },
+  "sources": [
+    {
+      "id": "arxiv-embodied",
+      "type": "arxiv",
+      "name": "arXiv",
+      "enabled": true,
+      "reliability": 0.96,
+      "max_results": 12,
+      "query": "(abs:\"embodied\" OR abs:\"robot learning\" OR abs:\"vision-language-action\" OR abs:\"world model\" OR abs:\"manipulation\") AND (cat:cs.RO OR cat:cs.AI OR cat:cs.CV OR cat:cs.LG)"
+    },
+    {
+      "id": "github-vla",
+      "type": "github",
+      "name": "GitHub VLA",
+      "enabled": true,
+      "reliability": 0.84,
+      "max_results": 5,
+      "query": "\"vision-language-action\" in:name,description,readme stars:>=3",
+      "options": {
+        "sort": "updated",
+        "order": "desc",
+        "fetch_readme": true,
+        "token_env": "EMBODIED_DAILY_GITHUB_TOKEN"
+      }
+    },
+    {
+      "id": "github-robotics",
+      "type": "github",
+      "name": "GitHub Robotics",
+      "enabled": true,
+      "reliability": 0.84,
+      "max_results": 5,
+      "query": "robotics in:name,description,readme stars:>=200",
+      "options": {
+        "sort": "updated",
+        "order": "desc",
+        "fetch_readme": true,
+        "token_env": "EMBODIED_DAILY_GITHUB_TOKEN"
+      }
+    },
+    {
+      "id": "nvidia-robotics",
+      "type": "rss",
+      "name": "NVIDIA Robotics 官方博客",
+      "enabled": true,
+      "reliability": 0.9,
+      "max_results": 6,
+      "url": "https://blogs.nvidia.com/blog/category/robotics/feed/"
+    }
+  ],
+  "model": {
+    "enabled": true,
+    "base_url_env": "EMBODIED_DAILY_LLM_BASE_URL",
+    "api_key_env": "EMBODIED_DAILY_LLM_API_KEY",
+    "model_env": "EMBODIED_DAILY_LLM_MODEL",
+    "timeout_seconds": 30,
+    "max_calls": 12,
+    "max_input_chars": 12000,
+    "max_output_tokens": 3500,
+    "temperature": 0.3
+  },
+  "schedule": {
+    "daily_at": "08:00"
+  },
+  "fulltext": {
+    "enabled": true,
+    "html_first": true,
+    "pdf_fallback": true,
+    "max_html_bytes": 5000000,
+    "max_pdf_bytes": 25000000,
+    "max_characters": 300000,
+    "max_pages": 200,
+    "min_html_characters": 2000,
+    "timeout_seconds": 30,
+    "max_workers": 3,
+    "max_deep_analysis": 8
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "storage": {
+    "database_path": "data/embodied_daily.sqlite3",
+    "export_dir": "exports",
+    "fixture_dir": "fixtures/sources"
+  },
+  "notify": {
+    "enabled": false,
+    "email": {
+      "enabled": false,
+      "smtp_host": "smtp.qq.com",
+      "smtp_port": 465,
+      "use_ssl": true,
+      "username": "",
+      "password_env": "EMBODIED_DAILY_SMTP_PASSWORD",
+      "sender": "",
+      "recipients": [],
+      "subject_prefix": "Embodied Daily"
+    },
+    "feishu": {
+      "enabled": false,
+      "webhook_env": "EMBODIED_DAILY_FEISHU_WEBHOOK",
+      "secret_env": "EMBODIED_DAILY_FEISHU_SECRET",
+      "msg_type": "text"
+    }
+  }
+}

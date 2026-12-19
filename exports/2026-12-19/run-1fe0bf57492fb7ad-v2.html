@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>具身智能日报｜2026年12月19日</title>
+  <style>:root {
+  --ink: #0f1b2d;
+  --muted: #5f7088;
+  --paper: #f3f6fb;
+  --card: rgba(255, 255, 255, 0.86);
+  --line: #dbe4f0;
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --accent-soft: #e8f1ff;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --shadow: 0 10px 30px rgba(15, 35, 70, 0.06);
+  --shadow-strong: 0 18px 50px rgba(15, 35, 70, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(37, 99, 235, 0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(14, 165, 233, 0.08), transparent 55%),
+    linear-gradient(180deg, #f7f9fd 0%, var(--paper) 100%);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  line-height: 1.75;
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* 顶部导航：深蓝科技感 */
+.topbar {
+  background: linear-gradient(135deg, #0b1f3f 0%, #12356b 60%, #164a8a 100%);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 6px 24px rgba(9, 28, 64, 0.18);
+}
+.topbar a { color: #fff; text-decoration: none; font-weight: 700; letter-spacing: .02em; }
+.topbar nav { display: flex; gap: 16px; font-size: 14px; }
+.topbar nav a { opacity: .86; font-weight: 600; }
+.topbar nav a:hover { opacity: 1; }
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 28px auto 64px;
+}
+.review-page { width: min(1480px, calc(100% - 32px)); }
+
+.review-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.review-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.review-column > .card:last-child {
+  flex: 1 1 auto;
+}
+.editor-card, .preview-card, .gate-card, .sources-card { min-width: 0; }
+.sources-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sources-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.preview-head h2 { margin-bottom: 6px; }
+
+.preview-frame {
+  max-height: 790px;
+  overflow: auto;
+  padding: 18px;
+  border-radius: 12px;
+  background: #eef3fb;
+  border: 1px solid var(--line);
+}
+
+.rendered-preview {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(24px, 3vw, 42px);
+}
+.rendered-preview .source-ref { display: none; }
+
+.page-head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+h1, h2, h3 { line-height: 1.32; letter-spacing: -.01em; }
+.muted { color: var(--muted); }
+
+/* 卡片：玻璃质感 + 细边框 */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(190, 207, 232, 0.75);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  backdrop-filter: blur(10px);
+}
+
+.grid { display: grid; gap: 18px; }
+.grid.two {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+  align-items: start;
+}
+.field-grid { grid-template-columns: 1fr 1fr; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+
+.badge {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+}
+.badge.warn { background: #fff2cf; color: var(--warn); border-color: transparent; }
+.badge.danger { background: #fbe4e4; color: var(--danger); border-color: transparent; }
+
+/* 按钮 */
+.button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28); }
+.button:active { transform: translateY(0); }
+.button.secondary {
+  background: #eaf1fb;
+  color: var(--ink);
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.button.secondary:hover { background: #dfeafb; }
+.button.danger { background: var(--danger); box-shadow: 0 6px 18px rgba(220, 38, 38, 0.2); }
+.button:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* 表单 */
+.field { display: grid; gap: 6px; margin: 14px 0; }
+.field label { font-size: 13px; font-weight: 700; color: #1e3350; }
+.field input, .field textarea {
+  width: 100%;
+  border: 1px solid #c4d2e4;
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+.field textarea {
+  min-height: 540px;
+  resize: vertical;
+  line-height: 1.65;
+  font-family: ui-monospace, "Cascadia Code", monospace;
+  font-size: 13px;
+}
+.editor-card .field textarea { min-height: 720px; }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* 提示条 */
+.notice {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+.notice.warn { border-color: var(--warn); background: #fff5d9; }
+.notice.danger { border-color: var(--danger); background: #fdecec; }
+
+/* 问题/证据 */
+.issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.issue {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  background: #fff;
+}
+.issue.blocking { border-color: #deb4b4; background: #fff7f7; }
+.issue.warning { border-color: #eadba6; background: #fffaf0; }
+
+.source-evidence { display: grid; gap: 12px; }
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  background: #fff;
+}
+.source-card blockquote {
+  margin: 8px 0;
+  color: #40534a;
+  border-left: 3px solid #b7cbc0;
+  padding-left: 10px;
+  font-size: 13px;
+}
+.mono { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12px; }
+
+/* 表格 */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+
+.hidden { display: none !important; }
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 380px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #0b1f3f;
+  color: #fff;
+  box-shadow: var(--shadow-strong);
+  z-index: 10;
+}
+.toast.error { background: var(--danger); }
+
+/* 导出文章页 */
+.export-page { background: #edf3fc; }
+.article-shell { width: min(760px, calc(100% - 24px)); margin: 28px auto; }
+.article-body {
+  background: #fff;
+  border-radius: 16px;
+  padding: clamp(24px, 5vw, 54px);
+  box-shadow: var(--shadow);
+}
+.article-body h1 { font-size: clamp(28px, 5vw, 42px); margin-top: 0; }
+.article-body h2 {
+  margin-top: 2.2em;
+  padding-top: .6em;
+  border-top: 2px solid var(--accent);
+}
+.article-body h3 { margin-top: 2em; }
+.article-body blockquote {
+  margin: 1.5em 0;
+  padding: 12px 16px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  color: #35483f;
+}
+.article-body blockquote p { margin: 0; }
+
+.source-ref {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  vertical-align: super;
+}
+.export-meta { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; }
+
+@media (max-width: 780px) {
+  .grid.two { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: 1fr; }
+  .page-head { align-items: flex-start; flex-direction: column; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 1120px) {
+  .review-workspace { grid-template-columns: 1fr; }
+  .preview-frame { max-height: none; }
+}
+
+.article-body p > em:only-child {
+  display: inline-block;
+  margin-top: -.7em;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+}
+/* 统一日期、下拉框、工具栏表单控件的科技风样式 */
+input[type="date"],
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 40px;
+  padding: 0 38px 0 12px;
+  border: 1px solid #c4d2e4;
+  border-radius: 9px;
+  background-color: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(15, 35, 70, 0.04);
+  transition: border-color .15s, box-shadow .15s, background-color .15s;
+  cursor: pointer;
+}
+
+input[type="date"] {
+  padding-right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="date"]:hover,
+select:hover {
+  border-color: #9db8e6;
+  background-color: #f8fbff;
+}
+
+input[type="date"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 下拉箭头改成简约蓝色 SVG */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+
+/* 日期图标弱化，贴合蓝色系 */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: .55;
+  cursor: pointer;
+  filter: invert(31%) sepia(96%) saturate(1840%) hue-rotate(205deg) brightness(96%) contrast(92%);
+}
+
+/* 如果日期和模式那一行有容器，让它们居中对齐 */
+form, .toolbar {
+  align-items: center;
+}
+
+label {
+  color: #1e3350;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* 开始运行按钮稍微收一点高度，和输入框对齐 */
+.button {
+  height: 40px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 状态筛选下拉框和标题更协调 */
+.card h2 + select,
+h2 + label + select,
+.page-head select {
+  margin-left: 6px;
+}
+</style>
+</head>
+<body class="export-page">
+  <main class="article-shell">
+    <article class="article-body">
+<h1>具身智能日报｜2026年12月19日</h1>
+<p><strong>关注方向：</strong> 视觉—语言—动作模型、世界模型与仿真、机器人基础模型、人形机器人、灵巧手与触觉、机器人操作与系统、评测基准与数据集、开源生态、产业动态</p>
+<p><strong>数据范围：</strong> 最近 72 小时 <strong>信息来源：</strong> arXiv、GitHub VLA、GitHub Robotics、NVIDIA Robotics 官方博客 <strong>本期内容：</strong> 3篇前沿论文、2个开源项目</p>
+<p><strong>运行模式：</strong> 实时来源 ｜ <strong>内容生成：</strong> 模型增强中文稿 + 证据校验（5 条）</p>
+<blockquote>来源状态：本期启用来源均已完成采集。</blockquote>
+<hr>
+<h2>一、今日重点速览</h2>
+<p>今日内容主要围绕以下问题：</p>
+<ul><li><strong>跨本体与灵巧操作：</strong> 如何让操作代理适应不同机械臂与灵巧手，并复用可迁移的技能？ 相关材料：<a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务</a> 。</li><li><strong>世界模型与复杂操作：</strong> 如何把物体动力学和可微分世界模型用于复杂物体的操作学习？ 相关材料：<a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM：面向视觉语言操作的结构化记忆方法</a> ；<a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">新研究：机器人操作、世界模型</a> 。</li><li><strong>机器人策略与可靠执行：</strong> 如何提升 VLA 策略在异常输入、三维空间和长时程任务中的可靠性？ 相关材料：<a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务</a> ；<a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM：面向视觉语言操作的结构化记忆方法</a> ；<a href="https://github.com/HyperbolicCurve/Awesome-World-Action-Model" rel="noopener noreferrer">Awesome-World-Action-Model：机器人相关资料汇总</a> 。</li></ul>
+<h2>二、论文前沿</h2>
+<h3><a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">EgoCraft: A Recipe for Turning Human Experience into Robot Skills</a></h3>
+<p><strong>优先级：</strong> S 级（本期重点）</p>
+<p><strong>主分类：</strong> 机器人操作 / 灵巧手 / VLA</p>
+<p><strong>论文来源：</strong> <a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">EgoCraft: A Recipe for Turning Human Experience into Robot Skills, arXiv:2612.29351v1</a></p>
+<p><em>原文发布时间：2026-12-18 02:38（北京时间）</em></p>
+<p><strong>一、研究背景与研究现状</strong></p>
+<p>第一人称人类视频能够大规模记录日常操作，为机器人策略学习提供多样的交互与环境上下文。 </p>
+<p>与机器人遥操作数据不同，第一人称人类视频缺乏可靠的动作标签，并且在视觉视角和末端执行器运动学上存在差异。 </p>
+<p>本文研究如何全面利用第一人称数据，将人类经验有效迁移为机器人技能。 </p>
+<p><strong>二、方法思路</strong></p>
+<p>作者设计自动化数据处理流水线，将原始记录转换为涵盖视觉序列、视觉问答对和动作轨迹的多维监督训练语料。 </p>
+<p>EgoCraft 采用统一架构，在异构数据源上联合优化动作预测、未来视觉预测和具身视觉问答目标。 </p>
+<p><strong>三、实验结论</strong></p>
+<p>真实世界评估在一台 AgiBot G02 人形平台上进行，覆盖三种末端执行器配置和 14 项真实世界任务。 </p>
+<p>EgoCraft 中来自第一人称数据的动作监督仅使用双手腕部位姿，而许多灵巧技能需要手腕与手指的协调运动。 </p>
+<h3><a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation</a></h3>
+<p><strong>优先级：</strong> S 级（本期重点）</p>
+<p><strong>主分类：</strong> 世界模型 / VLA / 机器人操作</p>
+<p><strong>论文来源：</strong> <a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation, arXiv:2612.29342v1</a></p>
+<p><em>原文发布时间：2026-12-18 02:34（北京时间）</em></p>
+<p><strong>一、研究背景与研究现状</strong></p>
+<p>机器人使用智能体（RUA）跨任务泛化广但运行慢，而世界-动作模型（WAM）更适合快速、领域特定的执行。 </p>
+<p>近期WAM依赖数十亿参数的预训练视频或视觉-语言骨干，带来沉重推理延迟，阻碍消费级GPU上的高频闭环控制。 </p>
+<p><strong>二、方法思路</strong></p>
+<p>SwiftWAM及其低延迟异步变体SwiftWAM-Async是在冻结的紧凑视觉特征上从零训练的最小潜在流匹配WAM。 </p>
+<p>每一步SwiftWAM用单次滚动去噪步骤推进稠密近期槽位和稀疏远期槽位，仅将近期计划传给语言盲逆动力学模型（IDM），并原生支持特征规范化与全回合记忆。 </p>
+<p><strong>三、实验结论</strong></p>
+<p>在RoboTwin 2.0 C2R上，SwiftWAM在干净、2D增强和同轨迹3D重渲染协议下均优于匹配的从零训练基线，平均达到78.7%，并超过若干数十亿参数预训练模型（包括在同一3D重渲染数据上微调的π0.5）。 </p>
+<p>在仅使用头部单IDM的编码器替换对照中，切换到DINOv2-S使14任务平均从43.4%降至19.1%，而将同一DINOv2-S世界模型与完整腕部IDM集成配对后性能恢复至44.0%，表明瓶颈在于头部单IDM下的动作解码。 </p>
+<h3><a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注）</p>
+<p><strong>主分类：</strong> 世界模型 / 机器人操作</p>
+<p><strong>论文来源：</strong> <a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning, arXiv:2612.29441v1</a></p>
+<p><em>原文发布时间：2026-12-18 02:59（北京时间）</em></p>
+<p><strong>一、研究背景与研究现状</strong></p>
+<p>基于潜在世界模型的零样本机器人规划有望在无需任务特定训练的情况下实现操作。 </p>
+<p>现有方法通常依赖单一相机视角，限制了三维感知精度和对遮挡的鲁棒性。 </p>
+<p>将模型扩展到多视角可提升规划精度，但会显著增加计算成本，使重复的世界模型推理代价过高。 </p>
+<p><strong>二、方法思路</strong></p>
+<p>MEO-WM 是一种高效的动作条件 V-JEPA 世界模型，使用计算高效的预测器架构联合预测多个相机视角的未来表示。 </p>
+<p>MEO-WM 的预测器 FLOPs 约为朴素三视角扩展 V-JEPA-AC 基线的 6 倍更低，同时预测器计算量比原始单视角 V-JEPA-AC 少 2 倍。 </p>
+<p>动态视角加权（DVW）自适应调整各视角对规划目标的相对贡献，以支持非贪心的 U 形操作轨迹，而无需显式指定中间子目标或分层规划。 </p>
+<p>用于训练分类器的数据集由 DROID 训练集中的轨迹片段构成，包含 U 形片段和随机采样片段，并聚焦于物体操作类别中的成功轨迹。 </p>
+<p><strong>三、实验结论</strong></p>
+<p>在仿真和真实机器人环境中的实验表明，MEO-WM 在降低推理延迟的同时保持了较强的规划精度和任务成功率。 </p>
+<p>在真实机器人抓取并移动玩具菠萝的实验中，单视角 V-JEPA-AC 选择直接朝向方块的贪心路径而不抓取玩具菠萝；无 DVW 的 MEO-WM 在不同视角的相反信号间困惑并来回移动，随后锁定方块；使用 DVW 的 MEO-WM 以显著更高的成功率完成任务。 </p>
+<p>真实机器人实验要求机械臂先将夹爪移动到玩具菠萝处抓取，再将其移向蓝色方块；不提供中间子目标，模型仅依据最终目标视角零样本完成任务，每个模型测试 10 次。 </p>
+<h2>三、开源项目</h2>
+<h3><a href="https://github.com/HyperbolicCurve/Awesome-World-Action-Model" rel="noopener noreferrer">HyperbolicCurve/Awesome-World-Action-Model</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 开源生态</p>
+<p><em>最近代码推送：2026-12-19 12:14（北京时间）</em></p>
+<p><strong>一、项目定位与解决的问题</strong></p>
+<p>A curated list of academic papers and resources on Vision-Language-Action (VLA) and World Action Models (WAM)  这是一个面向机器人基础模型研究者的论文与资源清单，按视觉-语言-动作（VLA）和世界动作模型（WAM）两类整理学术论文，帮助读者快速定位相关研究。 采集时该仓库有 38 个 Star 和 4 个 Fork；Star 数仅反映当时的关注度。</p>
+<p><strong>二、核心功能与技术设计</strong></p>
+<ul><li>清单用分类体系组织内容，区分以视觉-语言先验起步的 VLA 和以视频/动力学先验起步的 WAM，并指出两者存在交叉：基于预训练 VLM 构建的 WAM 同时属于两类。 </li><li>条目使用统一图例标注资源类型：arXiv 论文、项目主页、代码和数据集/基准，便于按资源形态筛选。 </li><li>“最新论文”板块由 GitHub Action 每天从 arXiv 自动抓取更新，其余内容为人工维护。 </li></ul>
+<p><strong>三、工程价值与使用注意</strong></p>
+<ul><li>该项目可作为相关方向的工程实现参考。</li><li>许可证：MIT。</li><li>主要语言：Python。</li><li>具体安装、运行与硬件兼容性请以仓库最新文档为准。</li></ul>
+<h3><a href="https://github.com/ttylerzh/robotics_paper_daily" rel="noopener noreferrer">ttylerzh/robotics_paper_daily</a></h3>
+<p><strong>优先级：</strong> B 级（简讯收录） ｜ <strong>主分类：</strong> 开源生态</p>
+<p><em>最近代码推送：2026-12-19 12:02（北京时间）</em></p>
+<p><strong>一、项目定位与解决的问题</strong></p>
+<p>Customized version of &quot;cold-young/robotics_paper_daily&quot;  这是一个机器人论文日报项目，是 cold-young/robotics_paper_daily 的定制版本，通过 README 中的目录和条目汇总机器人相关论文，帮助关注机器人研究的工程师按主题浏览近期论文。 README 的目录按主题组织论文条目，可见的主题包括 VLA、World Model、RL、EGO Policy、Dexterous 和 Manipulation，另有 HuggingFace Hot Papers 栏目。 论文条目以表格形式列出团队、ArXiv 链接和热度标记，例如可见 Natasha Jaques Team 的条目及 🔥2 标记。 README 顶部标注更新日期为 2026.12.19，说明该日报内容在该日期有更新记录。</p>
+<p><strong>二、核心功能与技术设计</strong></p>
+<ul><li>仓库元数据标注主要语言为 Python，许可证为 Apache-2.0。 </li></ul>
+<p><strong>三、工程价值与使用注意</strong></p>
+<ul><li>该项目可作为相关方向的工程实现参考。</li><li>许可证：Apache-2.0。</li><li>主要语言：Python。</li><li>具体安装、运行与硬件兼容性请以仓库最新文档为准。</li></ul>
+<h2>四、今日技术观察</h2>
+<p>本期内容显示，VLA 与预测性表示、世界动作模型等方向正在结合，关注点从直接生成动作扩展到几何约束、记忆、动作抽象和部署适配。 灵巧操作方向涵盖跨本体执行、第一人称示范数据等线索，后续可重点核对数据集、基线和样本效率。 长时程任务相关材料关注短动作片段如何衔接成完整过程，以及规划模型与高低频控制器的分工。 开源项目提供了可参考的工程实现线索，模型权重、硬件兼容性和真实演示仍需结合实际项目验证。</p>
+<h2>五、来源与说明</h2>
+<ul><li><a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">EgoCraft: A Recipe for Turning Human Experience into Robot Skills</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="https://github.com/HyperbolicCurve/Awesome-World-Action-Model" rel="noopener noreferrer">HyperbolicCurve/Awesome-World-Action-Model</a> ｜ GitHub VLA ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="https://github.com/ttylerzh/robotics_paper_daily" rel="noopener noreferrer">ttylerzh/robotics_paper_daily</a> ｜ GitHub VLA ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li></ul>
+<ul><li>本稿只使用本期成功采集并通过逐字证据、URL 与标题核验的来源；未取得的实验结果、依赖或第三方验证会明确标为“当前材料未提供”。</li><li>规则导读不会补写来源中不存在的指标；正式发布前必须由审核人核对原文并明确批准。</li><li>模板版本：v1。</li></ul>
+    </article>
+    <footer class="export-meta">
+      已批准版本 V2 ｜ 运行日期 2026-12-19 ｜ 模式 live ｜ 内容摘要 9bec39d480e03520
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务台｜具身智能日报</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-csrf="$csrf_token">
+  <header class="topbar">
+    <a href="/">具身智能日报 · 审核台</a>
+    <nav><a href="#tasks">任务列表</a><a href="#start">启动运行</a></nav>
+  </header>
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Evidence-bound editorial workflow</div>
+        <h1>内容生产与审核任务台</h1>
+        <p class="muted">自动流程只生成待审核草稿；只有在审核页明确批准后才会进入导出。</p>
+      </div>
+      <button class="button secondary" id="refresh-tasks">刷新任务</button>
+    </div>
+
+    <section class="card" id="start">
+      <h2>启动一次运行</h2>
+      <p class="muted">固定来源模式可离线复现；实时模式会访问配置中的外部来源。重复日期和配置不会重复创建稿件。</p>
+      <form id="start-form" class="toolbar">
+        <label>日期 <input type="date" id="run-date" required></label>
+        <label>模式
+          <select id="run-mode">
+            <option value="fixture">固定来源演示</option>
+            <option value="live">实时来源</option>
+          </select>
+        </label>
+        <button class="button" type="submit">开始运行</button>
+      </form>
+      <div id="start-result" class="notice hidden" role="status"></div>
+    </section>
+
+    <section class="card mt-20" id="tasks">
+      <div class="toolbar">
+        <h2>任务列表</h2>
+        <label>状态筛选
+          <select id="status-filter">
+            <option value="">全部</option>
+            <option value="CONTENT_READY">已生成</option>
+            <option value="NO_CONTENT">无内容</option>
+            <option value="FAILED">失败</option>
+            <option value="RUNNING">运行中</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>日期</th><th>模式</th><th>任务状态</th><th>稿件</th><th>版本</th><th>操作</th></tr></thead>
+          <tbody id="task-rows"><tr><td colspan="6" class="muted">正在加载任务…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/tasks.js"></script>
+</body>
+</html>

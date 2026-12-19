@@ -1,0 +1,2 @@
+[console_scripts]
+embodied-daily = embodied_daily.cli:main

@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: embodied-daily
+Version: 0.1.0
+Summary: Evidence-bound embodied AI daily intelligence workflow
+Requires-Python: >=3.12
+Requires-Dist: pypdf<7,>=5

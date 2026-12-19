@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>具身智能日报｜2026年12月18日</title>
+  <style>:root {
+  --ink: #17221d;
+  --muted: #62706a;
+  --paper: #f7f5ef;
+  --card: #fffefa;
+  --line: #d9ddd7;
+  --accent: #176b51;
+  --accent-soft: #e5f2ec;
+  --warn: #946200;
+  --danger: #a12e2e;
+  --shadow: 0 18px 50px rgba(29, 47, 39, .09);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+body { margin: 0; line-height: 1.75; }
+a { color: var(--accent); text-underline-offset: .18em; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.topbar { background: #143f34; color: #fff; padding: 14px 24px; display: flex; gap: 20px; align-items: center; justify-content: space-between; }
+.topbar a { color: #fff; text-decoration: none; font-weight: 700; }
+.topbar nav { display: flex; gap: 16px; font-size: 14px; }
+.page { width: min(1120px, calc(100% - 32px)); margin: 28px auto 64px; }
+.review-page { width: min(1480px, calc(100% - 32px)); }
+.review-workspace { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 20px; align-items: start; }
+.editor-card, .preview-card { min-width: 0; }
+.preview-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+.preview-head h2 { margin-bottom: 6px; }
+.preview-frame { max-height: 790px; overflow: auto; padding: 18px; border-radius: 12px; background: #e8ede9; border: 1px solid var(--line); }
+.rendered-preview { width: 100%; max-width: none; min-height: 720px; margin: 0; padding: clamp(24px, 3vw, 42px); }
+.rendered-preview .source-ref { display: none; }
+.page-head { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+h1, h2, h3 { line-height: 1.32; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 22px; }
+.grid { display: grid; gap: 18px; }
+.grid.two { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); align-items: start; }
+.field-grid { grid-template-columns: 1fr 1fr; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.badge { display: inline-flex; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; }
+.badge.warn { background: #fff2cf; color: var(--warn); }
+.badge.danger { background: #fbe4e4; color: var(--danger); }
+.button { border: 0; border-radius: 9px; padding: 10px 16px; background: var(--accent); color: #fff; font-weight: 700; }
+.button.secondary { background: #e8ece9; color: var(--ink); }
+.button.danger { background: var(--danger); }
+.button:disabled { opacity: .45; cursor: not-allowed; }
+.field { display: grid; gap: 6px; margin: 14px 0; }
+.field label { font-size: 13px; font-weight: 700; }
+.field input, .field textarea { width: 100%; border: 1px solid #bbc5bf; border-radius: 9px; padding: 10px 12px; background: #fff; color: var(--ink); }
+.field textarea { min-height: 540px; resize: vertical; line-height: 1.65; font-family: ui-monospace, "Cascadia Code", monospace; font-size: 13px; }
+.editor-card .field textarea { min-height: 720px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.notice { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 12px 14px; border-radius: 6px; }
+.notice.warn { border-color: var(--warn); background: #fff5d9; }
+.notice.danger { border-color: var(--danger); background: #fdecec; }
+.issue-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.issue { border: 1px solid var(--line); border-radius: 9px; padding: 10px; background: #fff; }
+.issue.blocking { border-color: #deb4b4; background: #fff7f7; }
+.issue.warning { border-color: #eadba6; background: #fffaf0; }
+.source-evidence { display: grid; gap: 12px; }
+.source-card { border: 1px solid var(--line); border-radius: 9px; padding: 12px; background: #fff; }
+.source-card blockquote { margin: 8px 0; color: #40534a; border-left: 3px solid #b7cbc0; padding-left: 10px; font-size: 13px; }
+.mono { font-family: ui-monospace, "Cascadia Code", monospace; font-size: 12px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+.toast { position: fixed; right: 18px; bottom: 18px; max-width: 380px; padding: 13px 16px; border-radius: 10px; background: #143f34; color: #fff; box-shadow: var(--shadow); z-index: 10; }
+.toast.error { background: var(--danger); }
+.export-page { background: #edf0ec; }
+.article-shell { width: min(760px, calc(100% - 24px)); margin: 28px auto; }
+.article-body { background: #fff; border-radius: 16px; padding: clamp(24px, 5vw, 54px); box-shadow: var(--shadow); }
+.article-body h1 { font-size: clamp(28px, 5vw, 42px); margin-top: 0; }
+.article-body h2 { margin-top: 2.2em; padding-top: .6em; border-top: 2px solid var(--accent); }
+.article-body h3 { margin-top: 2em; }
+.article-body blockquote { margin: 1.5em 0; padding: 12px 16px; background: var(--accent-soft); border-left: 4px solid var(--accent); color: #35483f; }
+.article-body blockquote p { margin: 0; }
+.source-ref { display: inline-block; margin-left: 5px; font-size: 11px; color: var(--muted); vertical-align: super; }
+.export-meta { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; }
+@media (max-width: 780px) {
+  .grid.two { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: 1fr; }
+  .page-head { align-items: flex-start; flex-direction: column; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 1120px) {
+  .review-workspace { grid-template-columns: 1fr; }
+  .preview-frame { max-height: none; }
+}
+</style>
+</head>
+<body class="export-page">
+  <main class="article-shell">
+    <article class="article-body">
+<h1>具身智能日报｜2026年12月18日</h1>
+<p><strong>关注方向：</strong> 视觉—语言—动作模型、世界模型与仿真、机器人基础模型、人形机器人、灵巧手与触觉、机器人操作与系统、评测基准与数据集、开源生态、产业动态</p>
+<p><strong>数据范围：</strong> 最近 72 小时 <strong>信息来源：</strong> arXiv、GitHub VLA、GitHub Robotics、NVIDIA Robotics 官方博客 <strong>本期内容：</strong> 7篇前沿论文、1个开源项目</p>
+<p><strong>运行模式：</strong> 实时来源 ｜ <strong>内容生成：</strong> 中文规则导读（未调用模型）</p>
+<blockquote>来源状态：本期启用来源均已完成采集。</blockquote>
+<hr>
+<h2>一、今日重点速览</h2>
+<p>今日内容主要围绕以下问题：</p>
+<ul><li><strong>跨本体与灵巧操作：</strong> 如何让操作代理适应不同机械臂与灵巧手，并复用可迁移的技能？ 相关材料：<a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务</a> 。</li><li><strong>世界模型与复杂操作：</strong> 如何把物体动力学和可微分世界模型用于复杂物体的操作学习？ 相关材料：<a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">新研究：机器人操作、世界模型</a> ；<a href="http://arxiv.org/abs/2612.29267v1" rel="noopener noreferrer">新研究：可微分世界模型、世界模型、人形机器人</a> ；<a href="http://arxiv.org/abs/2612.29261v1" rel="noopener noreferrer">新研究：世界模型、机器人策略</a> 。</li><li><strong>机器人策略与可靠执行：</strong> 如何提升 VLA 策略在异常输入、三维空间和长时程任务中的可靠性？ 相关材料：<a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务</a> ；<a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM：面向视觉语言操作的结构化记忆方法</a> 。</li></ul>
+<h2>二、论文前沿</h2>
+<h3><a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">新研究：视觉—语言—动作模型（VLA）、少样本学习、长时程任务</a></h3>
+<p><strong>优先级：</strong> S 级（本期重点） ｜ <strong>主分类：</strong> 灵巧手</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 02:38（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：arXiv 官方 HTML 全文（本地解析，可定位到章节与段落）</li></ul>
+<p>这篇论文围绕视觉—语言—动作模型（VLA）、少样本学习、长时程任务展开。 </p>
+<p><strong>研究背景与现状</strong></p>
+<ul><li>研究背景章节指出现有工作在通用机器人策略、机器人操作、机器人策略相关方面仍存在不足或挑战。 </li></ul>
+<p><strong>论文方法与解决的问题</strong></p>
+<ul><li>方法章节主要覆盖数据与表示流程、模型架构、训练目标等部分；具体实现细节绑定至原文证据。 </li></ul>
+<p><strong>实验设计与结果</strong></p>
+<ul><li>论文全文在“5.2 Zero-Shot Manipulation Performance”相关结果中，报告了数值：35.4%、41.0%。对应 Baselines 与设置需结合证据段落核对。 </li><li>论文全文报告：在使用 30K 小时数据 的设置下取得 62.83% 的任务成功率。 </li></ul>
+<p><strong>论文局限性</strong></p>
+<ul><li>局限性/讨论章节重点涉及视觉—语言—动作模型（VLA）、长时程任务、机器人操作等边界，具体限制以该段原文为准。 </li></ul>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>分析基于 arXiv 官方 HTML 本地抽取全文；事实与数字绑定章节/段落或页码证据，无法可靠抽取的页面不会用于结论。</li></ul>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">EgoCraft: A Recipe for Turning Human Experience into Robot Skills</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM：面向视觉语言操作的结构化记忆方法</a></h3>
+<p><strong>优先级：</strong> S 级（本期重点） ｜ <strong>主分类：</strong> VLA</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 02:34（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：arXiv 官方 HTML 全文（本地解析，可定位到章节与段落）</li></ul>
+<p>这篇论文围绕视觉—语言—动作模型（VLA）、世界动作模型、长时程任务展开。 </p>
+<p><strong>研究背景与现状</strong></p>
+<ul><li>研究背景章节指出现有工作在世界动作模型、机器人操作、结构化记忆、机器人操作代理相关方面仍存在不足或挑战。 </li></ul>
+<p><strong>论文方法与解决的问题</strong></p>
+<ul><li>方法章节主要覆盖生成式动作建模、多时间跨度与滚动执行、模型架构、训练目标、实时推理与部署、条件信息与记忆等部分；具体实现细节绑定至原文证据。 </li></ul>
+<p><strong>实验设计与结果</strong></p>
+<ul><li>论文全文在“4.2 Main Results on RoboTwin 2.0”相关结果中，报告了数值：47.94%、48.52%、37.50%、39.11%、34.4%、39.84%。对应 Baselines 与设置需结合证据段落核对。 </li><li>论文全文报告：在官方 LIBERO-Para上取得 80.7% 的成绩。 </li></ul>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>分析基于 arXiv 官方 HTML 本地抽取全文；事实与数字绑定章节/段落或页码证据，无法可靠抽取的页面不会用于结论。</li></ul>
+<p><strong>当前材料未提供：</strong> 局限性或讨论章节（全文解析未能稳定识别）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">新研究：机器人操作、世界模型</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 世界模型</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 02:59（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：仅摘要（普通简讯）</li></ul>
+<p>这篇论文围绕机器人操作、世界模型展开。这里只解读公开摘要，具体实验结论仍需回到原文核对。 </p>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>当前只取得标题、摘要和元数据，未获取论文全文；分析仅作为摘要级简讯。</li></ul>
+<p><strong>当前材料未提供：</strong> 实验设置、基线、指标或结果（当前摘要未提供）、可确认的方法细节（当前摘要未明确）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29267v1" rel="noopener noreferrer">新研究：可微分世界模型、世界模型、人形机器人</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 人形机器人</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 01:57（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：仅摘要（普通简讯）</li></ul>
+<p>这篇论文围绕可微分世界模型、世界模型、人形机器人展开。这里只解读公开摘要，具体实验结论仍需回到原文核对。 </p>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>当前只取得标题、摘要和元数据，未获取论文全文；分析仅作为摘要级简讯。</li></ul>
+<p><strong>当前材料未提供：</strong> 实验设置、基线、指标或结果（当前摘要未提供）、可确认的方法细节（当前摘要未明确）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29267v1" rel="noopener noreferrer">MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29261v1" rel="noopener noreferrer">新研究：世界模型、机器人策略</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 世界模型</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 01:55（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：仅摘要（普通简讯）</li></ul>
+<p>这篇论文围绕世界模型、机器人策略展开。这里只解读公开摘要，具体实验结论仍需回到原文核对。 </p>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>当前只取得标题、摘要和元数据，未获取论文全文；分析仅作为摘要级简讯。</li></ul>
+<p><strong>当前材料未提供：</strong> 实验设置、基线、指标或结果（当前摘要未提供）、可确认的方法细节（当前摘要未明确）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29261v1" rel="noopener noreferrer">Imitative Autonomous Play for Robotic World Model Data Collection</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29330v1" rel="noopener noreferrer">新研究：机器人操作、机器人策略</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 机器人操作</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 02:29（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：仅摘要（普通简讯）</li></ul>
+<p>这篇论文围绕机器人操作、机器人策略展开。这里只解读公开摘要，具体实验结论仍需回到原文核对。 </p>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>当前只取得标题、摘要和元数据，未获取论文全文；分析仅作为摘要级简讯。</li></ul>
+<p><strong>当前材料未提供：</strong> 实验设置、基线、指标或结果（当前摘要未提供）、可确认的方法细节（当前摘要未明确）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29330v1" rel="noopener noreferrer">Flow Policy Optimization with Steerable Editing</a>（arXiv）</p>
+<h3><a href="http://arxiv.org/abs/2612.29411v1" rel="noopener noreferrer">新研究：机器人操作、机器人策略</a></h3>
+<p><strong>优先级：</strong> A 级（值得关注） ｜ <strong>主分类：</strong> 机器人操作</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>原文发布时间：2026-12-18 02:56（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li>论文证据：仅摘要（普通简讯）</li></ul>
+<p>这篇论文围绕机器人操作、机器人策略展开。这里只解读公开摘要，具体实验结论仍需回到原文核对。 </p>
+<p><strong>论文局限性与信息边界</strong></p>
+<ul><li>当前只取得标题、摘要和元数据，未获取论文全文；分析仅作为摘要级简讯。</li></ul>
+<p><strong>当前材料未提供：</strong> 实验设置、基线、指标或结果（当前摘要未提供）、可确认的方法细节（当前摘要未明确）</p>
+<p><strong>原文：</strong> <a href="http://arxiv.org/abs/2612.29411v1" rel="noopener noreferrer">What Your Policy Cannot See: Robot Data Curation via Observability Estimation</a>（arXiv）</p>
+<h2>三、开源项目</h2>
+<h3><a href="https://github.com/questdb/questdb" rel="noopener noreferrer">questdb：机器人相关开源项目</a></h3>
+<p><strong>优先级：</strong> B 级（简讯收录） ｜ <strong>主分类：</strong> 开源生态</p>
+<p><strong>时间与来源状态</strong></p>
+<ul><li>仓库创建时间：2014-04-29 07:29（北京时间）</li><li>最近代码推送：2026-12-18 14:55（北京时间）</li><li>系统采集时间：2026-12-18 14:57（北京时间）</li><li>来源核验：官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li></ul>
+<p>这个开源项目面向机器人与具身智能，公开资料主要帮助读者了解项目用途与可复用的技术线索。 </p>
+<p><strong>依赖环境与硬件要求</strong></p>
+<ul><li>README 提供了容器化运行线索。 </li></ul>
+<p><strong>模型、数据与评测资源</strong></p>
+<ul><li>README 提及数据集或评测资源。 </li></ul>
+<p><strong>示例与演示</strong></p>
+<ul><li>README 提及示例、演示或可直接参考的运行入口。 </li></ul>
+<p><strong>采集时公开快照</strong></p>
+<ul><li>采集时的公开元数据显示：Star 数：17608；Fork 数：1726；主要语言：Java；许可证：Apache-2.0。这些指标只说明仓库当时状态，不等同于技术质量结论。 </li></ul>
+<p><strong>复现限制与信息边界</strong></p>
+<ul><li>分析基于公开元数据和已获取的 README；未构建、运行或审计代码，不能保证模型权重、硬件兼容性或复现成功。</li></ul>
+<p><strong>当前材料未提供：</strong> 公开实验设置与效果（README 未说明）</p>
+<p><strong>原文：</strong> <a href="https://github.com/questdb/questdb" rel="noopener noreferrer">questdb/questdb</a>（GitHub Robotics）</p>
+<h2>四、今日技术观察</h2>
+<p>本期样本中，VLA 与预测性表示、动力学或世界动作模型同时出现；相关论文关注的重点从“直接生成动作”延伸到几何约束、记忆、动作抽象和部署后的适配。 灵巧操作方向覆盖跨本体执行、乐器操作和第一人称示范数据等线索，但要判断泛化性和样本效率，仍需补充原文中的数据集、基线和数值结果。 长时程任务相关材料强调短动作片段如何衔接成完整过程，以及基础规划模型与低频、高频控制器如何分工。 开源项目可作为工程实现线索，但本流程未运行代码，模型权重、硬件兼容性与真实演示仍需单独复核。 以上是基于本期已核验来源的线索归纳，不代表行业整体趋势，也不替代原文实验和工程复现。</p>
+<h2>五、来源与说明</h2>
+<ul><li><a href="http://arxiv.org/abs/2612.29351v1" rel="noopener noreferrer">EgoCraft: A Recipe for Turning Human Experience into Robot Skills</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29342v1" rel="noopener noreferrer">SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29441v1" rel="noopener noreferrer">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29267v1" rel="noopener noreferrer">MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29261v1" rel="noopener noreferrer">Imitative Autonomous Play for Robotic World Model Data Collection</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29330v1" rel="noopener noreferrer">Flow Policy Optimization with Steerable Editing</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="http://arxiv.org/abs/2612.29411v1" rel="noopener noreferrer">What Your Policy Cannot See: Robot Data Curation via Observability Estimation</a> ｜ arXiv ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li><li><a href="https://github.com/questdb/questdb" rel="noopener noreferrer">questdb/questdb</a> ｜ GitHub Robotics ｜ 官方来源响应已绑定；证据逐字存在；原始链接已打开且标题匹配。</li></ul>
+<ul><li>本稿只使用本期成功采集并通过逐字证据、URL 与标题核验的来源；未取得的实验结果、依赖或第三方验证会明确标为“当前材料未提供”。</li><li>规则导读不会补写来源中不存在的指标；正式发布前必须由审核人核对原文并明确批准。</li><li>模板版本：v1。</li></ul>
+    </article>
+    <footer class="export-meta">
+      已批准版本 V1 ｜ 运行日期 2026-12-18 ｜ 模式 live ｜ 内容摘要 619cd92dc9919301
+    </footer>
+  </main>
+</body>
+</html>
