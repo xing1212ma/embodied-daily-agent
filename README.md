@@ -8,6 +8,18 @@
 
 模型不是数据源，也不是最终审批人。采集、时间过滤、去重、状态流转、证据校验、审核权限、版本管理、导出和推送都由代码控制；模型只负责筛选辅助、技术分析、中文表达和质量初审，并且所有事实声明都必须绑定原始证据。
 
+## 推送效果
+
+以下截图来自真实运行结果，姓名、邮箱地址和个人头像已做强脱敏处理。
+
+### 邮箱推送
+
+![邮箱日报推送效果（已脱敏）](docs/assets/email-push.png)
+
+### 飞书推送
+
+![飞书日报推送效果（已脱敏）](docs/assets/feishu-push.png)
+
 ## 核心特性
 
 - **多源实时采集**：支持 arXiv Atom API、GitHub Search API 和标准 RSS/Atom 官方来源。
@@ -113,7 +125,8 @@ embodied-daily-agent/
 │   └── daily.json                 # 不包含密钥的公开配置
 ├── docs/
 │   ├── architecture.md
-│   └── operations.md
+│   ├── operations.md
+│   └── assets/                    # 脱敏后的邮箱与飞书推送截图
 ├── examples/
 │   └── daily-report-2026-12-18.md # 日报示例
 ├── fixtures/sources/              # 自动测试夹具
@@ -344,7 +357,7 @@ python -m embodied_daily export --config config/daily.json --run <RUN_ID>
 $env:EMBODIED_DAILY_SMTP_PASSWORD = "your-smtp-authorization-code"
 ```
 
-不要把邮箱授权码写入配置文件。
+
 
 ### 配置飞书
 
