@@ -1,0 +1,11 @@
+Error: Browser is not available: chrome
+    at su.get (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:955:9698)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async $f (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:955:11801)
+    at async FP (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:4122:6993)
+    at async C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:4122:7255
+    at async Object.WH [as withCommandTelemetry] (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:4122:7231)
+    at async Jo.executeAgentCommand (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:4122:1591)
+    at async Jo.send (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:953:523)
+    at async yo.get (C:\Users\邢子莹\.codex\plugins\cache\openai-bundled\browser\26.803.81509\scripts\browser-client.mjs:938:214540)
+    at async E:\笔试\.node_repl_cell_143.mjs:234:35
