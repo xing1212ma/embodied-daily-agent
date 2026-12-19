@@ -148,7 +148,7 @@ embodied-daily-agent/
 ## 日报示例
 
 完整示例见：
-- [审核页渲染预览](docs\assets\image.png)
+- [审核页渲染预览](artifacts/live/review-preview.png)
 - [示例日报 Markdown 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.md)
 - [示例日报 HTML 导出](artifacts/live/exports/2026-12-18/run-84db24dd3020bd07-v2.html)
 
